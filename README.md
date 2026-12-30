@@ -17,4 +17,4 @@
 
 ## 当前阶段
 
-v1 网页已完成（`site/index.html`），等待反馈。详见 `HANDOFF.md`。
+v2 网页已完成（`site/index.html`），等待反馈。详见 `HANDOFF.md`。

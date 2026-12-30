@@ -4,22 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>文玩图鉴 · WENWAN ATLAS</title>
-    <meta name="description" content="识其材，知其养，避其坑。一本给所有人的文玩入门与查阅手册——不卖货，只讲清楚。" />
+    <meta name="description" content="识其材，知其养，避其坑。新手版与资深版两条线的文玩入门与查阅手册——不卖货，只讲清楚。" />
     <link rel="stylesheet" href="hark.css" />
     <style>
       :root {
-        --x-paper: #f5f1e8;
-        --x-paper-2: #ece6d8;
-        --x-paper-3: #e4dccb;
-        --x-ink: #1e1c1a;
-        --x-grey: #6a635a;
-        --x-grey-2: #8d857a;
-        --x-line: rgba(30, 28, 26, 0.14);
-        --x-line-2: rgba(30, 28, 26, 0.28);
-        --x-red: #a63a2b;
-        --x-red-soft: #efe4db;
-        --x-jade: #3f6b5a;
-        --x-jade-soft: #e3e4da;
         --x-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
         --x-sans: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", -apple-system, sans-serif;
         --x-g: clamp(20px, 5vw, 56px);
@@ -27,91 +15,93 @@
         --x-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
         color-scheme: light;
       }
+      /* 新手版（暖象牙白） */
+      body[data-mode="novice"] {
+        --x-paper: #f3eee4;
+        --x-paper-2: #ebe4d7;
+        --x-paper-3: #e2d9c8;
+        --x-ink: #1a1918;
+        --x-grey: #5f5b54;
+        --x-grey-2: #5f5b54;
+        --x-line: rgba(26, 25, 24, 0.14);
+        --x-line-2: rgba(26, 25, 24, 0.3);
+        --x-gold: #9c7a4a;
+        --x-gold-t: #7a5c33;
+        --x-red: #8e2f25;
+        --x-body: #3a3631;
+        --x-soft: #e8ded0;
+        color-scheme: light;
+      }
+      /* 资深版（深墨夜色） */
+      body[data-mode="expert"] {
+        --x-paper: #121212;
+        --x-paper-2: #1a1816;
+        --x-paper-3: #232020;
+        --x-ink: #ede6d8;
+        --x-grey: #9b9287;
+        --x-grey-2: #9b9287;
+        --x-line: rgba(237, 230, 216, 0.14);
+        --x-line-2: rgba(237, 230, 216, 0.3);
+        --x-gold: #b8955a;
+        --x-gold-t: #b8955a;
+        --x-red: #8e2f25;
+        --x-body: #cdc5b7;
+        --x-soft: #1f1c1a;
+        color-scheme: dark;
+      }
       body {
         background: var(--x-paper);
         color: var(--x-ink);
-        font: 400 15px/1.8 var(--x-sans);
+        font: 400 15px/1.85 var(--x-sans);
         letter-spacing: 0.02em;
+        transition: background 0.5s var(--x-ease), color 0.5s var(--x-ease);
       }
-      ::selection { background: var(--x-red); color: var(--x-paper); }
-      :focus-visible { outline: 2px solid var(--x-red); outline-offset: 3px; border-radius: 2px; }
-      .x-page { min-height: 100vh; }
+      ::selection { background: var(--x-gold); color: var(--x-paper); }
+      :focus-visible { outline: 2px solid var(--x-gold); outline-offset: 3px; border-radius: 2px; }
       .x-wrap { max-width: var(--x-max); margin: 0 auto; padding-inline: var(--x-g); }
-      .x-en {
-        font: 500 12px/1.4 var(--x-sans);
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        color: var(--x-grey);
-      }
+      .x-en { font: 500 12px/1.4 var(--x-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--x-grey); }
+      .x-fine { font-size: 12px; line-height: 1.8; color: var(--x-grey); }
 
-      /* seal */
       .x-seal {
-        display: inline-grid;
-        grid-template-columns: 1fr 1fr;
-        place-items: center;
-        width: 34px; height: 34px;
-        background: var(--x-red);
-        color: var(--x-paper);
-        font: 700 13px/1 var(--x-serif);
-        border-radius: 3px;
-        box-shadow: inset 0 0 0 2px var(--x-red), inset 0 0 0 3px rgba(245, 241, 232, 0.55);
-        padding: 4px;
-        writing-mode: vertical-rl;
-        flex: none;
+        display: inline-grid; grid-template-columns: 1fr 1fr; place-items: center;
+        width: 34px; height: 34px; background: var(--x-red); color: #f3eee4;
+        font: 700 13px/1 var(--x-serif); border-radius: 3px; padding: 4px;
+        writing-mode: vertical-rl; flex: none;
+        box-shadow: inset 0 0 0 3px rgba(243, 238, 228, 0.5);
       }
       .x-seal span { display: block; }
 
-      /* top bar */
+      /* ---- top bar ---- */
       .x-bar {
-        position: sticky; top: 0; z-index: 40;
-        background: rgba(245, 241, 232, 0.9);
+        position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--x-paper) 90%, transparent);
         -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
         border-bottom: 1px solid var(--x-line);
       }
-      .x-bar__in { display: flex; align-items: center; gap: 18px; height: 60px; }
-      .x-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; min-height: 44px; min-width: 44px; justify-content: center; }
+      .x-bar__in { display: flex; align-items: center; gap: 14px; min-height: 60px; }
+      .x-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; flex: none; min-height: 44px; }
       .x-logo b { font: 600 16px/1 var(--x-serif); letter-spacing: 0.14em; }
       .x-nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
       .x-nav::-webkit-scrollbar { display: none; }
       .x-nav a {
-        display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px;
-        text-decoration: none; font: 400 14px/1 var(--x-serif); color: var(--x-grey);
-        letter-spacing: 0.12em; white-space: nowrap; position: relative;
+        display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; text-decoration: none;
+        font: 400 14px/1 var(--x-serif); color: var(--x-grey); letter-spacing: 0.12em; white-space: nowrap; position: relative;
       }
       .x-nav a:hover, .x-nav a.is-on { color: var(--x-ink); }
-      .x-nav a.is-on::after {
-        content: ""; position: absolute; left: 50%; bottom: 8px; width: 4px; height: 4px;
-        margin-left: -4px; background: var(--x-red); border-radius: 50%;
+      .x-nav a.is-on::after { content: ""; position: absolute; left: 50%; bottom: 8px; width: 4px; height: 4px; margin-left: -2px; background: var(--x-gold); border-radius: 50%; }
+      .x-switch { display: flex; align-items: center; gap: 6px; flex: none; margin-left: auto; }
+      .x-seg { display: inline-flex; border: 1px solid var(--x-line-2); border-radius: 999px; padding: 3px; gap: 2px; }
+      .x-seg button {
+        min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: none; cursor: pointer;
+        font: 400 13px/1 var(--x-serif); letter-spacing: 0.1em; color: var(--x-grey);
+        transition: background 0.3s var(--x-ease), color 0.3s var(--x-ease);
       }
-      @media (max-width: 560px) {
-        .x-logo b { display: none; }
-        .x-nav a { padding: 0 8px; font-size: 14px; }
-      }
+      .x-seg button[aria-pressed="true"] { background: var(--x-gold); color: var(--x-paper); }
+      .x-again { background: none; border: 0; cursor: pointer; color: var(--x-grey); font: 400 13px var(--x-sans); min-height: 44px; padding: 0 8px; letter-spacing: 0.08em; }
+      .x-again:hover { color: var(--x-ink); }
+      @media (max-width: 900px) { .x-nav { display: none; } }
+      @media (max-width: 420px) { .x-logo b { display: none; } .x-seg button { padding: 0 10px; font-size: 12px; } }
 
-      /* hero */
-      .x-hero { position: relative; min-height: min(92svh, 860px); display: flex; align-items: flex-end; overflow: hidden; background: #191715; color: var(--x-paper); }
-      .x-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
-      .x-hero::before {
-        content: ""; position: absolute; inset: 0; z-index: 1;
-        background:
-          linear-gradient(to top, rgba(18, 16, 14, 0.92) 0%, rgba(18, 16, 14, 0.55) 45%, rgba(18, 16, 14, 0.1) 80%),
-          linear-gradient(to right, rgba(18, 16, 14, 0.55), rgba(18, 16, 14, 0) 60%);
-      }
-      .x-hero__copy { position: relative; z-index: 2; width: 100%; padding-block: 120px clamp(48px, 9vh, 96px); }
-      .x-hero__no { font: 400 13px/1 var(--x-serif); letter-spacing: 0.4em; color: rgba(245, 241, 232, 0.7); display: flex; align-items: center; gap: 12px; }
-      .x-hero__no::after { content: ""; width: 48px; height: 1px; background: rgba(245, 241, 232, 0.4); }
-      .x-hero h1 { font: 600 clamp(56px, 15vw, 132px)/1.05 var(--x-serif); letter-spacing: 0.08em; margin: 22px 0 10px; }
-      .x-hero .x-en { color: rgba(245, 241, 232, 0.75); font-size: 12px; letter-spacing: 0.5em; }
-      .x-hero__tag { font: 400 clamp(20px, 4.6vw, 28px)/1.6 var(--x-serif); letter-spacing: 0.2em; margin-top: 30px; }
-      .x-hero__sub { max-width: 30em; color: rgba(245, 241, 232, 0.78); margin-top: 10px; font-size: 15px; }
-      .x-hero__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-      .x-cap {
-        position: absolute; z-index: 3; right: 12px; bottom: 10px;
-        font: 400 12px/1 var(--x-sans); letter-spacing: 0.08em;
-        color: rgba(245, 241, 232, 0.8); background: rgba(18, 16, 14, 0.45);
-        padding: 5px 8px; border-radius: 2px; pointer-events: none;
-      }
-
+      /* ---- buttons ---- */
       .x-btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 10px;
         min-height: 48px; padding: 0 24px; border-radius: 2px;
@@ -119,200 +109,207 @@
         border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer;
         transition: background 0.25s var(--x-ease), color 0.25s var(--x-ease), border-color 0.25s;
       }
-      .x-btn--red { background: var(--x-red); border-color: var(--x-red); color: var(--x-paper); }
-      .x-btn--red:hover { background: #8e3124; border-color: #8e3124; }
-      .x-btn--ghost { color: var(--x-paper); border-color: rgba(245, 241, 232, 0.6); }
-      .x-btn--ghost:hover { background: var(--x-paper); color: var(--x-ink); }
+      .x-btn--gold { background: var(--x-gold); border-color: var(--x-gold); color: var(--x-paper); }
+      .x-btn--gold:hover { background: color-mix(in srgb, var(--x-gold) 82%, #000); border-color: color-mix(in srgb, var(--x-gold) 82%, #000); }
       .x-btn--ink:hover { background: var(--x-ink); color: var(--x-paper); }
-      .x-btn .x-arrow { font-family: var(--x-sans); }
 
-      /* sections */
-      .x-sec { padding-block: clamp(72px, 12vw, 140px); scroll-margin-top: 60px; border-top: 1px solid var(--x-line); }
+      /* ---- sections ---- */
+      .x-sec { padding-block: clamp(64px, 11vw, 128px); scroll-margin-top: 62px; border-top: 1px solid var(--x-line); }
       .x-sec--tint { background: var(--x-paper-2); }
-      .x-head { display: grid; gap: 14px; margin-bottom: clamp(40px, 7vw, 72px); max-width: 760px; }
+      .x-head { display: grid; gap: 14px; margin-bottom: clamp(36px, 6vw, 64px); max-width: 760px; }
       .x-head__no { display: flex; align-items: center; gap: 14px; }
-      .x-head__no b { font: 600 22px/1 var(--x-serif); color: var(--x-red); }
+      .x-head__no b { font: 600 22px/1 var(--x-serif); color: var(--x-gold); }
       .x-head__no::after { content: ""; flex: 0 0 40px; height: 1px; background: var(--x-line-2); order: 1; }
       .x-head__no .x-en { order: 2; }
-      .x-head h2 { font: 600 clamp(32px, 7.4vw, 56px)/1.25 var(--x-serif); letter-spacing: 0.06em; }
+      .x-head h2 { font: 600 clamp(30px, 6.6vw, 52px)/1.25 var(--x-serif); letter-spacing: 0.06em; }
       .x-head p.x-lead { color: var(--x-grey); max-width: 34em; }
-      .x-fine { font-size: 12px; line-height: 1.8; color: var(--x-grey); }
 
-      /* know */
-      .x-cols { display: grid; gap: 0; grid-template-columns: 1fr; counter-reset: k; }
-      .x-col { padding: 32px 0; border-top: 1px solid var(--x-line-2); }
-      .x-col__n { font: 400 13px/1 var(--x-serif); color: var(--x-red); letter-spacing: 0.3em; }
-      .x-col h3 { font: 600 24px/1.4 var(--x-serif); letter-spacing: 0.08em; margin: 18px 0 14px; }
-      .x-col p { color: #3a3631; }
-      @media (min-width: 860px) {
-        .x-cols { grid-template-columns: repeat(3, 1fr); gap: 48px; }
-      }
+      /* ---- welcome ---- */
+      .x-welcome { padding-block: clamp(56px, 10vw, 112px) clamp(40px, 7vw, 72px); }
+      .x-welcome p.x-en { margin-bottom: 20px; }
+      .x-welcome h1 { font: 600 clamp(32px, 8vw, 68px)/1.35 var(--x-serif); letter-spacing: 0.1em; max-width: 16em; }
+      .x-welcome p.sub { color: var(--x-grey); margin-top: 18px; max-width: 34em; }
+      .x-welcome .x-rule { height: 1px; background: var(--x-line-2); margin-top: 34px; }
 
-      /* wizard */
-      .x-wiz { display: grid; gap: 0; }
-      .x-q { padding: 26px 0; border-top: 1px solid var(--x-line); display: grid; gap: 16px; }
-      .x-q__t { display: flex; align-items: baseline; gap: 14px; }
-      .x-q__t b { font: 400 14px/1 var(--x-serif); color: var(--x-red); }
-      .x-q__t h3 { font: 600 20px/1.4 var(--x-serif); letter-spacing: 0.08em; }
-      .x-chips { display: flex; flex-wrap: wrap; gap: 10px; }
-      .x-chip {
-        min-height: 44px; padding: 0 18px; border-radius: 999px;
-        border: 1px solid var(--x-line-2); background: transparent; color: var(--x-ink);
-        font: 400 14px/1 var(--x-sans); letter-spacing: 0.06em; cursor: pointer;
-        transition: background 0.2s, color 0.2s, border-color 0.2s;
+      /* ---- top6 / photo tiles ---- */
+      .x-top6 { display: grid; gap: 1px; grid-template-columns: 1fr; background: var(--x-line); border: 1px solid var(--x-line); }
+      @media (min-width: 620px) { .x-top6 { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 980px) { .x-top6 { grid-template-columns: repeat(3, 1fr); } }
+      .x-t6 {
+        background: var(--x-paper); display: grid; grid-template-rows: auto 1fr; text-align: left;
+        border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; transition: background 0.3s;
       }
-      .x-chip:hover { border-color: var(--x-ink); }
-      .x-chip[aria-pressed="true"] { background: var(--x-red); border-color: var(--x-red); color: var(--x-paper); }
-      .x-chip--sm { min-height: 44px; padding: 0 14px; font-size: 13px; }
-      .x-wiz__out { margin-top: 18px; padding: 28px clamp(20px, 4vw, 40px); background: var(--x-paper); border: 1px solid var(--x-line); }
-      .x-wiz__out h3 { font: 600 18px/1.5 var(--x-serif); letter-spacing: 0.08em; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-      .x-wiz__why { margin: 12px 0 20px; display: grid; gap: 6px; font-size: 13px; color: var(--x-grey); }
-      .x-wiz__why li { list-style: none; padding-left: 14px; position: relative; }
-      .x-wiz__why li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 5px; height: 1px; background: var(--x-red); }
-      .x-wiz__why { padding: 0; }
-      .x-minis { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-      .x-mini {
-        display: flex; align-items: center; gap: 12px; padding: 12px; min-height: 64px;
-        background: var(--x-paper-2); border: 1px solid transparent; border-radius: 2px;
-        text-align: left; cursor: pointer; color: var(--x-ink); font: inherit;
-        transition: border-color 0.2s, background 0.2s;
+      .x-t6:hover { background: var(--x-paper-2); }
+      .x-ph { position: relative; margin: 0; overflow: hidden; background: var(--x-paper-3); aspect-ratio: 4 / 3; }
+      .x-ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.1s var(--x-ease); }
+      .x-ph--fit img { object-fit: contain; background: var(--x-paper-3); }
+      .x-t6:hover .x-ph img, .x-pc:hover .x-ph img { transform: scale(1.03); }
+      .x-ph--em { display: grid; place-items: center; }
+      .x-em {
+        display: grid; place-items: center; width: 100%; height: 100%; gap: 10px;
+        font: 600 clamp(48px, 12vw, 76px)/1 var(--x-serif); color: var(--x-ink);
+        background: var(--x-paper-2); box-shadow: inset 0 0 0 1px var(--x-line);
       }
-      .x-mini:hover { border-color: var(--x-line-2); background: var(--x-paper-3); }
-      .x-mini__ch { font: 600 28px/1 var(--x-serif); color: var(--x-ink); width: 36px; text-align: center; flex: none; }
-      .x-mini__t { display: grid; gap: 2px; }
-      .x-mini__t b { font: 600 14px/1.35 var(--x-serif); letter-spacing: 0.04em; }
-      .x-mini__t small { font-size: 12px; color: var(--x-grey); }
-      .x-reset { background: none; border: 0; color: var(--x-grey); font: 400 13px var(--x-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; padding: 0 4px; margin-left: auto; }
+      .x-em small { font: 400 11px/1 var(--x-sans); letter-spacing: 0.16em; color: var(--x-grey); }
+      .x-t6__b { padding: 20px clamp(16px, 3vw, 24px) 24px; display: grid; gap: 8px; align-content: start; }
+      .x-t6__b h3 { font: 600 20px/1.4 var(--x-serif); letter-spacing: 0.06em; display: flex; align-items: baseline; gap: 10px; }
+      .x-t6__b h3 span { font: 400 12px/1 var(--x-serif); color: var(--x-gold); letter-spacing: 0.2em; }
+      .x-t6__b p { color: var(--x-body); font-size: 14px; }
 
-      /* categories */
-      .x-cats { display: grid; gap: clamp(48px, 8vw, 72px); }
-      .x-cat { display: grid; gap: 22px; scroll-margin-top: 70px; }
-      .x-cat__img { position: relative; margin: 0; overflow: hidden; background: var(--x-paper-3); aspect-ratio: 3 / 2; }
-      .x-cat__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--x-ease); }
-      .x-cat:hover .x-cat__img img { transform: scale(1.025); }
-      .x-cat__body { display: grid; gap: 12px; align-content: start; }
-      .x-cat__body h3 { font: 600 clamp(26px, 5.6vw, 36px)/1.3 var(--x-serif); letter-spacing: 0.08em; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
-      .x-cat__count { font: 400 13px/1 var(--x-sans); color: var(--x-grey); letter-spacing: 0.1em; }
-      .x-cat__count b { font: 600 22px/1 var(--x-serif); color: var(--x-red); margin-right: 2px; }
-      .x-cat__list { color: #3a3631; }
-      .x-cat__body .x-btn { justify-self: start; margin-top: 8px; }
-      @media (min-width: 860px) {
-        .x-cat { grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; }
-        .x-cat:nth-child(even) .x-cat__img { order: 2; }
-      }
+      /* ---- three things / cards ---- */
+      .x-three { display: grid; gap: 0; grid-template-columns: 1fr; }
+      @media (min-width: 860px) { .x-three { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
+      .x-col { padding: 30px 0; border-top: 1px solid var(--x-line-2); }
+      .x-col__n { font: 400 13px/1 var(--x-serif); color: var(--x-gold); letter-spacing: 0.3em; }
+      .x-col h3 { font: 600 22px/1.4 var(--x-serif); letter-spacing: 0.08em; margin: 16px 0 12px; }
+      .x-col p { color: var(--x-body); }
 
-      .x-warn {
-        border: 1.5px solid var(--x-red); background: var(--x-red-soft);
-        padding: 22px clamp(18px, 4vw, 32px); display: grid; gap: 10px; position: relative;
-      }
-      .x-warn__h { display: flex; align-items: center; gap: 10px; color: var(--x-red); font: 600 16px/1.4 var(--x-serif); letter-spacing: 0.14em; }
-      .x-warn__h i { font-style: normal; display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid var(--x-red); border-radius: 2px; font: 700 12px/1 var(--x-serif); }
-      .x-warn p { color: #3a2a26; font-size: 14px; }
-      .x-warn strong { color: var(--x-red); font-weight: 600; }
+      /* ---- steps ---- */
+      .x-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; }
+      .x-steps li { display: grid; grid-template-columns: clamp(48px, 12vw, 84px) 1fr; gap: 16px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--x-line); }
+      .x-steps li:last-child { border-bottom: 1px solid var(--x-line); }
+      .x-steps b { font: 400 clamp(30px, 7vw, 48px)/1 var(--x-serif); color: var(--x-gold); }
+      .x-steps p { font: 400 clamp(16px, 3.2vw, 19px)/1.75 var(--x-serif); letter-spacing: 0.04em; }
 
-      /* atlas */
-      .x-atlas { margin-top: clamp(72px, 12vw, 120px); scroll-margin-top: 60px; }
-      .x-atlas__h { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 18px; border-bottom: 1px solid var(--x-ink); }
-      .x-atlas__h h3 { font: 600 clamp(28px, 6vw, 40px)/1.2 var(--x-serif); letter-spacing: 0.1em; }
+      /* ---- pitfalls ---- */
+      .x-pits { list-style: none; padding: 0; margin: 0; display: grid; }
+      .x-pits li { display: grid; grid-template-columns: clamp(52px, 13vw, 110px) 1fr; gap: 16px; align-items: start; padding: 24px 0; border-top: 1px solid var(--x-line-2); }
+      .x-pits li:last-child { border-bottom: 1px solid var(--x-line-2); }
+      .x-pits b { font: 400 clamp(48px, 11vw, 88px)/0.9 var(--x-serif); color: var(--x-gold); }
+      .x-pits p { font: 400 clamp(16px, 3.4vw, 21px)/1.7 var(--x-serif); letter-spacing: 0.04em; padding-top: 4px; }
+
+      /* ---- premium editorial cards ---- */
+      .x-prems { display: grid; gap: clamp(40px, 6vw, 64px); }
+      .x-prem { display: grid; gap: 22px; align-items: center; }
+      @media (min-width: 880px) {
+        .x-prem { grid-template-columns: 0.9fr 1.1fr; gap: 48px; }
+        .x-prem:nth-child(even) figure { order: 2; }
+      }
+      .x-prem figure { margin: 0; overflow: hidden; background: var(--x-paper-3); aspect-ratio: 4 / 3; }
+      .x-prem figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .x-prem figure.x-ph--fit img { object-fit: contain; }
+      .x-prem__b { display: grid; gap: 12px; align-content: start; }
+      .x-prem__no { font: 400 13px/1 var(--x-serif); letter-spacing: 0.3em; color: var(--x-gold); }
+      .x-prem__b h3 { font: 600 clamp(24px, 5vw, 34px)/1.3 var(--x-serif); letter-spacing: 0.08em; }
+      .x-prem__b p { color: var(--x-body); }
+      .x-gate { display: inline-flex; align-items: center; gap: 8px; align-self: start; min-height: 30px; padding: 0 12px; border: 1px solid var(--x-gold); color: var(--x-gold); font-size: 12px; letter-spacing: 0.14em; border-radius: 2px; }
+      .x-credit { font-size: 11px; color: var(--x-grey-2); letter-spacing: 0.04em; }
+
+      /* ---- atlas ---- */
+      .x-atlas__h { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--x-ink); }
+      .x-atlas__h h3 { font: 600 clamp(26px, 5.4vw, 38px)/1.2 var(--x-serif); letter-spacing: 0.1em; }
       .x-tools { position: sticky; top: 60px; z-index: 20; background: var(--x-paper); padding: 16px 0 14px; display: grid; gap: 12px; border-bottom: 1px solid var(--x-line); }
+      .x-sec--tint .x-tools { background: var(--x-paper-2); }
       .x-search { position: relative; }
       .x-search input {
         width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 44px 0 16px;
-        background: var(--x-paper-2); border: 1px solid transparent; border-radius: 2px;
-        font: 400 16px var(--x-sans); color: var(--x-ink); letter-spacing: 0.04em;
-        -webkit-appearance: none; appearance: none;
+        background: var(--x-paper-2); border: 1px solid var(--x-line); border-radius: 2px;
+        font: 400 16px var(--x-sans); color: var(--x-ink); letter-spacing: 0.04em; -webkit-appearance: none; appearance: none;
       }
+      .x-sec--tint .x-search input { background: var(--x-paper); }
       .x-search input::placeholder { color: var(--x-grey-2); }
-      .x-search input:focus { outline: none; border-color: var(--x-ink); background: var(--x-paper); }
+      .x-search input:focus { outline: none; border-color: var(--x-gold); }
       .x-search button { position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; border: 0; background: none; color: var(--x-grey); font-size: 18px; cursor: pointer; }
       .x-filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; align-items: center; }
       .x-filters::-webkit-scrollbar { display: none; }
-      .x-filters .x-chip { flex: none; }
+      .x-chip {
+        min-height: 44px; padding: 0 16px; border-radius: 999px; flex: none;
+        border: 1px solid var(--x-line-2); background: transparent; color: var(--x-ink);
+        font: 400 13px/1 var(--x-sans); letter-spacing: 0.06em; cursor: pointer;
+        transition: background 0.2s, color 0.2s, border-color 0.2s;
+      }
+      .x-chip:hover { border-color: var(--x-ink); }
+      .x-chip[aria-pressed="true"] { background: var(--x-gold); border-color: var(--x-gold); color: var(--x-paper); }
       .x-sep { flex: none; width: 1px; height: 22px; background: var(--x-line-2); margin: 0 4px; }
       .x-count { font: 400 13px/1 var(--x-sans); color: var(--x-grey); letter-spacing: 0.1em; }
-      .x-count b { font: 600 20px/1 var(--x-serif); color: var(--x-red); margin: 0 3px; }
+      .x-count b { font: 600 20px/1 var(--x-serif); color: var(--x-gold); margin: 0 3px; }
       @media (min-width: 860px) { .x-filters { flex-wrap: wrap; overflow: visible; } }
 
       .x-grid { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 8px; }
-      .x-card {
-        display: grid; grid-template-columns: 88px 1fr; gap: 18px; align-items: start;
-        padding: 22px 0; border-bottom: 1px solid var(--x-line);
+      .x-pc {
+        display: grid; grid-template-columns: 92px 1fr; gap: 18px; align-items: start;
+        padding: 20px 0; border-bottom: 1px solid var(--x-line);
         background: none; border-left: 0; border-right: 0; border-top: 0;
         text-align: left; color: var(--x-ink); font: inherit; cursor: pointer; width: 100%;
-        transition: background 0.25s;
       }
-      .x-card__em {
-        position: relative; aspect-ratio: 1; display: grid; place-items: center;
-        background: var(--x-paper-2); font: 600 46px/1 var(--x-serif); color: var(--x-ink);
-        transition: background 0.3s, color 0.3s;
-      }
-      .x-card__no { font: 400 12px/1 var(--x-serif); color: var(--x-red); letter-spacing: 0.16em; }
-      .x-card__body { display: grid; gap: 6px; min-width: 0; }
-      .x-card__top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-      .x-card__cat { font-size: 12px; color: var(--x-grey); letter-spacing: 0.12em; }
-      .x-card h4 { font: 600 19px/1.35 var(--x-serif); letter-spacing: 0.06em; margin: 0; }
-      .x-card__what { font-size: 13px; line-height: 1.7; color: #4a453f; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-      .x-card__foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-      .x-card:hover .x-card__em { background: var(--x-ink); color: var(--x-paper); }
+      .x-pc .x-ph { aspect-ratio: 1; }
+      .x-pc__body { display: grid; gap: 6px; min-width: 0; }
+      .x-pc__top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+      .x-pc__no { font: 400 12px/1 var(--x-serif); color: var(--x-gold); letter-spacing: 0.16em; }
+      .x-pc__cat { font-size: 12px; color: var(--x-grey); letter-spacing: 0.12em; }
+      .x-pc h4 { font: 600 19px/1.35 var(--x-serif); letter-spacing: 0.06em; margin: 0; }
+      .x-pc__what { font-size: 13px; line-height: 1.7; color: var(--x-body); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .x-pc__foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
       .x-stars { font-size: 12px; letter-spacing: 0.12em; color: var(--x-ink); white-space: nowrap; }
-      .x-stars i { font-style: normal; color: var(--x-grey); }
+      .x-stars i { font-style: normal; color: var(--x-grey-2); }
       .x-tag { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; font-size: 12px; line-height: 1; border: 1px solid var(--x-line-2); border-radius: 2px; color: var(--x-grey); letter-spacing: 0.06em; white-space: nowrap; }
-      .x-tag--jade { border-color: transparent; background: var(--x-jade-soft); color: var(--x-jade); }
+      .x-tag--gold { border-color: var(--x-gold); color: var(--x-gold); }
       .x-tag--red { border-color: var(--x-red); color: var(--x-red); }
-      @media (min-width: 640px) {
-        .x-grid { grid-template-columns: repeat(2, 1fr); gap: 0 32px; }
-      }
+      body[data-mode="expert"] .x-tag--red { color: #c2695c; border-color: #c2695c; }
+      @media (min-width: 640px) { .x-grid { grid-template-columns: repeat(2, 1fr); gap: 0 32px; } }
       @media (min-width: 1000px) {
-        .x-grid { grid-template-columns: repeat(4, 1fr); gap: 40px 28px; margin-top: 32px; }
-        .x-card { grid-template-columns: 1fr; padding: 0 0 22px; gap: 16px; }
-        .x-card__em { font-size: 88px; aspect-ratio: 4 / 5; }
+        .x-grid { grid-template-columns: repeat(4, 1fr); gap: 36px 28px; margin-top: 28px; }
+        .x-pc { grid-template-columns: 1fr; padding: 0 0 20px; gap: 14px; }
+        .x-pc .x-ph { aspect-ratio: 4 / 5; }
       }
       .x-empty { padding: 56px 0; text-align: center; color: var(--x-grey); display: grid; gap: 14px; justify-items: center; }
       .x-empty b { font: 600 20px/1.4 var(--x-serif); color: var(--x-ink); letter-spacing: 0.1em; }
 
-      /* ten */
+      /* ---- ten ---- */
       .x-ten { display: grid; gap: 40px; }
       .x-ten__row { display: grid; gap: 18px; }
       .x-ten__h { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
       .x-ten__h h3 { font: 600 24px/1.3 var(--x-serif); letter-spacing: 0.16em; }
       .x-ten__h p { color: var(--x-grey); font-size: 14px; }
-      .x-ten__items { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--x-ink); border-left: 1px solid var(--x-line); }
-      .x-ten__items li { list-style: none; border-right: 1px solid var(--x-line); border-bottom: 1px solid var(--x-line); display: grid; justify-items: center; align-content: center; gap: 10px; padding: 22px 4px; min-height: 120px; text-align: center; }
-      .x-ten__items b { font: 600 clamp(20px, 5vw, 30px)/1.2 var(--x-serif); writing-mode: vertical-rl; letter-spacing: 0.2em; }
-      .x-ten__items span { font: 400 12px/1 var(--x-serif); color: var(--x-red); }
-      .x-ten__items { padding: 0; margin: 0; }
-      @media (min-width: 860px) { .x-ten__items li { min-height: 200px; } }
+      .x-ten__items { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--x-ink); border-left: 1px solid var(--x-line); padding: 0; margin: 0; }
+      .x-ten__items li { list-style: none; border-right: 1px solid var(--x-line); border-bottom: 1px solid var(--x-line); display: grid; justify-items: center; align-content: center; gap: 10px; padding: 20px 4px; min-height: 120px; text-align: center; }
+      .x-ten__items b { font: 600 clamp(19px, 4.6vw, 28px)/1.2 var(--x-serif); writing-mode: vertical-rl; letter-spacing: 0.2em; }
+      .x-ten__items span { font: 400 12px/1 var(--x-serif); color: var(--x-gold); }
+      @media (min-width: 860px) { .x-ten__items li { min-height: 190px; } }
 
-      /* terms */
+      /* ---- terms ---- */
       .x-terms { display: grid; grid-template-columns: 1fr; gap: 0 56px; margin: 0; }
       .x-term { display: grid; grid-template-columns: 7.5em 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--x-line); }
       .x-term dt { font: 600 16px/1.6 var(--x-serif); letter-spacing: 0.06em; }
-      .x-term dd { margin: 0; color: #3a3631; font-size: 14px; }
+      .x-term dd { margin: 0; color: var(--x-body); font-size: 14px; }
       @media (min-width: 860px) { .x-terms { grid-template-columns: 1fr 1fr; } }
 
-      /* pitfalls */
-      .x-pits { list-style: none; padding: 0; margin: 0; display: grid; }
-      .x-pits li { display: grid; grid-template-columns: clamp(56px, 14vw, 120px) 1fr; gap: 16px; align-items: start; padding: 26px 0; border-top: 1px solid var(--x-line-2); }
-      .x-pits li:last-child { border-bottom: 1px solid var(--x-line-2); }
-      .x-pits b { font: 400 clamp(52px, 12vw, 96px)/0.9 var(--x-serif); color: var(--x-red); }
-      .x-pits p { font: 400 clamp(17px, 3.6vw, 22px)/1.7 var(--x-serif); letter-spacing: 0.04em; padding-top: 4px; }
+      /* ---- must know list ---- */
+      .x-know { list-style: none; margin: 0; padding: 0; display: grid; }
+      .x-know li { padding: 22px 0; border-top: 1px solid var(--x-line); display: grid; gap: 6px; }
+      .x-know li:last-child { border-bottom: 1px solid var(--x-line); }
+      .x-know b { font: 600 17px/1.5 var(--x-serif); letter-spacing: 0.1em; }
+      .x-know p { color: var(--x-body); font-size: 14px; }
 
-      /* footer */
-      .x-foot { background: var(--x-ink); color: rgba(245, 241, 232, 0.82); padding-block: 72px 48px; }
+      .x-warn { border: 1.5px solid var(--x-red); background: color-mix(in srgb, var(--x-red) 10%, var(--x-paper)); padding: 22px clamp(18px, 4vw, 32px); display: grid; gap: 10px; }
+      .x-warn__h { display: flex; align-items: center; gap: 10px; color: var(--x-red); font: 600 16px/1.4 var(--x-serif); letter-spacing: 0.14em; }
+      body[data-mode="expert"] .x-warn__h { color: #c2695c; }
+      .x-warn__h i { font-style: normal; display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid currentColor; border-radius: 2px; font: 700 12px/1 var(--x-serif); }
+      .x-warn p { color: var(--x-body); font-size: 14px; }
+      .x-warn strong { color: var(--x-red); font-weight: 600; }
+      body[data-mode="expert"] .x-warn strong { color: #c2695c; }
+
+      /* ---- footer ---- */
+      .x-foot { background: #121212; color: rgba(237, 230, 216, 0.82); padding-block: 64px 48px; border-top: 1px solid var(--x-line); }
       .x-foot__in { display: grid; gap: 28px; }
       .x-foot__brand { display: flex; align-items: center; gap: 14px; }
-      .x-foot__brand b { font: 600 20px/1 var(--x-serif); letter-spacing: 0.16em; color: var(--x-paper); }
-      .x-foot h2 { font: 600 16px/1 var(--x-serif); letter-spacing: 0.2em; color: var(--x-paper); margin-bottom: 12px; }
-      .x-foot ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13px; max-width: 40em; }
-      .x-foot .x-en { color: rgba(245, 241, 232, 0.6); }
-      .x-foot__links { display: flex; flex-wrap: wrap; gap: 4px 18px; border-top: 1px solid rgba(245, 241, 232, 0.15); padding-top: 20px; }
-      .x-foot__links a { color: rgba(245, 241, 232, 0.75); text-decoration: none; font-size: 13px; min-height: 44px; min-width: 44px; justify-content: center; display: inline-flex; align-items: center; letter-spacing: 0.1em; }
-      .x-foot__links a:hover { color: var(--x-paper); }
+      .x-foot__brand b { font: 600 20px/1 var(--x-serif); letter-spacing: 0.16em; color: #ede6d8; }
+      .x-foot h2 { font: 600 16px/1 var(--x-serif); letter-spacing: 0.2em; color: #ede6d8; margin-bottom: 12px; }
+      .x-foot ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13px; max-width: 46em; }
+      .x-foot .x-en { color: rgba(237, 230, 216, 0.6); }
+      .x-foot a { color: #b8955a; }
+      .x-credits { columns: 1; font-size: 12px; line-height: 1.9; }
+      @media (min-width: 720px) { .x-credits { columns: 2; column-gap: 48px; } }
+      @media (min-width: 1040px) { .x-credits { columns: 3; } }
+      .x-credits li { break-inside: avoid; display: block; }
+      .x-foot__links { display: flex; flex-wrap: wrap; gap: 4px 18px; border-top: 1px solid rgba(237, 230, 216, 0.15); padding-top: 16px; }
+      .x-foot__links a { color: rgba(237, 230, 216, 0.75); text-decoration: none; font-size: 13px; min-height: 44px; display: inline-flex; align-items: center; letter-spacing: 0.1em; }
+      .x-foot__links a:hover { color: #ede6d8; }
 
-      /* sheet */
+      /* ---- detail sheet ---- */
       .x-sheet { position: fixed; inset: 0; z-index: 100; display: none; }
       .x-sheet.is-open { display: block; }
-      .x-sheet__veil { position: absolute; inset: 0; background: rgba(20, 18, 16, 0.55); opacity: 0; transition: opacity 0.3s; }
+      .x-sheet__veil { position: absolute; inset: 0; background: rgba(12, 11, 10, 0.6); opacity: 0; transition: opacity 0.3s; }
       .x-sheet.is-in .x-sheet__veil { opacity: 1; }
       .x-sheet__box {
         position: absolute; inset: 0; background: var(--x-paper); overflow-y: auto; overscroll-behavior: contain;
@@ -321,26 +318,29 @@
       }
       .x-sheet.is-in .x-sheet__box { transform: none; opacity: 1; }
       @media (min-width: 760px) {
-        .x-sheet__box { inset: auto; left: 50%; top: 50%; width: min(760px, 92vw); max-height: 88vh; transform: translate(-50%, -46%); box-shadow: 0 30px 80px rgba(20, 18, 16, 0.35); }
+        .x-sheet__box { inset: auto; left: 50%; top: 50%; width: min(760px, 92vw); max-height: 88vh; transform: translate(-50%, -46%); box-shadow: 0 30px 80px rgba(10, 9, 8, 0.45); }
         .x-sheet.is-in .x-sheet__box { transform: translate(-50%, -50%); }
       }
-      .x-sheet__bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 8px 8px 20px; background: rgba(245, 241, 232, 0.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--x-line); }
+      .x-sheet__bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 8px 8px 20px; background: color-mix(in srgb, var(--x-paper) 94%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--x-line); }
       .x-icon { width: 44px; height: 44px; display: inline-grid; place-items: center; border: 0; background: none; color: var(--x-ink); font: 400 22px/1 var(--x-sans); cursor: pointer; border-radius: 2px; }
       .x-icon:hover { background: var(--x-paper-2); }
-      .x-sheet__in { padding: 28px clamp(20px, 5vw, 48px) 32px; display: grid; gap: 28px; flex: 1; }
-      .x-d__head { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
-      .x-d__em { width: 96px; height: 120px; display: grid; place-items: center; background: var(--x-ink); color: var(--x-paper); font: 600 60px/1 var(--x-serif); }
-      .x-d__head h2 { font: 600 clamp(28px, 7vw, 40px)/1.25 var(--x-serif); letter-spacing: 0.06em; margin: 8px 0 6px; }
-      .x-d__meta { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--x-ink); }
+      .x-sheet__in { padding: 0 0 32px; display: grid; gap: 24px; flex: 1; }
+      .x-d__hero { margin: 0; background: var(--x-paper-3); aspect-ratio: 16 / 10; overflow: hidden; }
+      .x-d__hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .x-d__hero--fit img { object-fit: contain; background: var(--x-paper-2); }
+      .x-d__pad { padding-inline: clamp(20px, 5vw, 48px); display: grid; gap: 24px; }
+      .x-d__head h2 { font: 600 clamp(26px, 6.4vw, 38px)/1.25 var(--x-serif); letter-spacing: 0.06em; margin: 6px 0; }
+      .x-d__meta { margin: 0; display: grid; border-top: 1px solid var(--x-ink); }
       .x-d__meta div { display: grid; grid-template-columns: 4.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--x-line); font-size: 14px; }
       .x-d__meta dt { color: var(--x-grey); letter-spacing: 0.1em; }
       .x-d__meta dd { margin: 0; }
       .x-d__f { display: grid; gap: 8px; }
       .x-d__f h3 { font: 600 16px/1.4 var(--x-serif); letter-spacing: 0.14em; display: flex; align-items: center; gap: 10px; }
-      .x-d__f h3::before { content: ""; width: 6px; height: 6px; background: var(--x-red); }
-      .x-d__f p { color: #2e2a26; }
+      .x-d__f h3::before { content: ""; width: 6px; height: 6px; background: var(--x-gold); }
+      .x-d__f p { color: var(--x-body); }
       .x-d__f--trap { padding: 18px 20px; background: var(--x-paper-2); }
       .x-d__f--note p { color: var(--x-red); }
+      body[data-mode="expert"] .x-d__f--note p { color: #c2695c; }
       .x-d__score { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--x-line-2); border-bottom: 1px solid var(--x-line-2); }
       .x-d__score div { padding: 16px 0; display: grid; gap: 6px; }
       .x-d__score div + div { border-left: 1px solid var(--x-line); padding-left: 20px; }
@@ -354,122 +354,266 @@
       .x-sheet__nav small { font-size: 12px; color: var(--x-grey); letter-spacing: 0.12em; }
       .x-sheet__nav b { font: 600 15px/1.4 var(--x-serif); }
 
+      /* ---- onboarding ---- */
+      .x-ob { position: fixed; inset: 0; z-index: 200; display: none; color: #ede6d8; background: #0d0c0b; overflow-y: auto; }
+      .x-ob.is-on { display: block; }
+      .x-ob__bg { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.3; filter: grayscale(0.2) brightness(0.55); }
+      .x-ob::after { content: ""; position: fixed; inset: 0; background: radial-gradient(120% 90% at 50% 20%, rgba(13, 12, 11, 0.35), rgba(13, 12, 11, 0.95) 75%); pointer-events: none; }
+      .x-ob__in { position: relative; z-index: 2; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 28px; padding: 72px var(--x-g) 48px; max-width: 980px; margin: 0 auto; box-sizing: border-box; }
+      .x-ob__bar { position: fixed; top: 0; left: 0; right: 0; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 10px var(--x-g); }
+      .x-ob__prog { flex: 1; display: flex; gap: 6px; max-width: 220px; }
+      .x-ob__prog span { flex: 1; height: 2px; background: rgba(237, 230, 216, 0.22); }
+      .x-ob__prog span.is-on { background: #b8955a; }
+      .x-ob__step { font: 400 12px/1 var(--x-sans); letter-spacing: 0.24em; color: rgba(237, 230, 216, 0.65); }
+      .x-ob__back, .x-ob__skip {
+        background: none; border: 0; cursor: pointer; color: rgba(237, 230, 216, 0.7);
+        font: 400 13px var(--x-sans); letter-spacing: 0.1em; min-height: 44px; padding: 0 8px;
+      }
+      .x-ob__back:hover, .x-ob__skip:hover { color: #ede6d8; }
+      .x-ob__skip { margin-left: auto; }
+      .x-ob__q { font: 600 clamp(28px, 7vw, 54px)/1.3 var(--x-serif); letter-spacing: 0.08em; }
+      .x-ob__sub { color: rgba(237, 230, 216, 0.68); max-width: 32em; }
+      .x-ob__pane { display: grid; gap: 28px; }
+      .x-ob__pane.is-out { opacity: 0; transform: translateY(-14px); transition: opacity 0.28s var(--x-ease), transform 0.28s var(--x-ease); }
+      .x-ob__pane.is-in { animation: obIn 0.5s var(--x-ease) both; }
+      @keyframes obIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+      .x-ob__roles { display: grid; gap: 16px; }
+      @media (min-width: 720px) { .x-ob__roles { grid-template-columns: 1fr 1fr; gap: 20px; } }
+      .x-role {
+        display: grid; gap: 10px; align-content: start; text-align: left; cursor: pointer;
+        padding: clamp(24px, 4vw, 38px); min-height: 180px;
+        background: rgba(237, 230, 216, 0.05); border: 1px solid rgba(237, 230, 216, 0.2); color: inherit; font: inherit;
+        transition: background 0.3s var(--x-ease), border-color 0.3s var(--x-ease), transform 0.3s var(--x-ease);
+      }
+      .x-role:hover { background: rgba(184, 149, 90, 0.14); border-color: #b8955a; transform: translateY(-2px); }
+      .x-role em { font-style: normal; font-size: 30px; line-height: 1; }
+      .x-role b { font: 600 clamp(22px, 4.6vw, 30px)/1.3 var(--x-serif); letter-spacing: 0.1em; }
+      .x-role span { color: rgba(237, 230, 216, 0.7); font-size: 14px; }
+      .x-ob__opts { display: grid; gap: 12px; }
+      @media (min-width: 720px) { .x-ob__opts { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
+      .x-opt {
+        min-height: 64px; padding: 16px 22px; text-align: left; cursor: pointer;
+        background: rgba(237, 230, 216, 0.05); border: 1px solid rgba(237, 230, 216, 0.2); color: inherit;
+        font: 400 17px/1.5 var(--x-serif); letter-spacing: 0.08em;
+        transition: background 0.25s, border-color 0.25s, transform 0.25s;
+      }
+      .x-opt:hover { background: rgba(184, 149, 90, 0.16); border-color: #b8955a; transform: translateY(-2px); }
+      .x-ob__res { display: grid; gap: 18px; }
+      .x-ob__cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+      .x-ob__card { display: grid; gap: 0; background: rgba(237, 230, 216, 0.05); border: 1px solid rgba(237, 230, 216, 0.16); }
+      .x-ob__card figure { margin: 0; aspect-ratio: 1; overflow: hidden; background: rgba(237, 230, 216, 0.08); }
+      .x-ob__card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .x-ob__card .x-ob__fit img { object-fit: contain; }
+      .x-ob__card .x-ob__emb { display: grid; place-items: center; width: 100%; height: 100%; font: 600 44px/1 var(--x-serif); color: rgba(237, 230, 216, 0.85); }
+      .x-ob__card p { padding: 12px 14px; display: grid; gap: 4px; }
+      .x-ob__card b { font: 600 15px/1.4 var(--x-serif); letter-spacing: 0.06em; }
+      .x-ob__card small { font-size: 12px; color: rgba(237, 230, 216, 0.62); line-height: 1.6; }
+      .x-ob__tips { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; color: rgba(237, 230, 216, 0.78); }
+      .x-ob__tips li { padding-left: 16px; position: relative; }
+      .x-ob__tips li::before { content: ""; position: absolute; left: 0; top: 0.85em; width: 7px; height: 1px; background: #b8955a; }
+      .x-ob .x-btn--gold { background: #b8955a; border-color: #b8955a; color: #16140f; }
+      .x-ob .x-btn--gold:hover { background: #cba86b; border-color: #cba86b; }
+      .x-ob__res .x-btn { justify-self: start; }
+
+      body[data-mode="expert"] [data-only="novice"], body[data-mode="novice"] [data-only="expert"] { display: none !important; }
+      .x-col__n, .x-t6__b h3 span, .x-prem__no, .x-pc__no, .x-ten__items span, .x-count b { color: var(--x-gold-t); }
+      .x-gate, .x-tag--gold { color: var(--x-gold-t); border-color: var(--x-gold-t); }
+      .x-seg button[aria-pressed="true"], .x-chip[aria-pressed="true"] { background: var(--x-gold-t); border-color: var(--x-gold-t); }
+      .x-credit { font-size: 12px; color: var(--x-grey); }
+      .x-em { align-content: center; }
+      .x-em small { font-size: 12px; letter-spacing: 0.06em; }
+      .x-sheet { z-index: 300; }
+      .x-d__duo { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+      .x-d__duo .x-d__hero { aspect-ratio: 1; }
+      .x-ob .x-en { color: rgba(237, 230, 216, 0.62); }
+      .x-ob .x-ph--fit img { background: rgba(237, 230, 216, 0.06); }
+      .x-ob__res h3.x-ob__sub { font: 600 18px/1.4 var(--x-serif); color: #ede6d8; letter-spacing: 0.1em; margin-top: 8px; }
+      .x-logo { min-width: 44px; justify-content: center; }
+      .x-foot__links a { min-width: 44px; justify-content: center; }
+      .x-seg { padding: 2px; }
+      .x-seg button { min-height: 44px; }
+      .x-credits a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; margin-block: -12px; }
+      .x-role, .x-opt, .x-ob__card { background: #1c1a17; border-color: #4a443b; }
+      .x-role:hover, .x-opt:hover { background: #2a241b; }
+      .x-role b { color: #ede6d8; }
+      .x-role span { color: #c9c1b3; }
+      .x-ob__card small { color: #b5ad9f; }
+      .x-ob__card[type="button"]:hover { border-color: #b8955a; background: rgba(184, 149, 90, 0.1); }
       .x-reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.9s var(--x-ease), transform 0.9s var(--x-ease); }
       .x-reveal.is-in { opacity: 1; transform: none; }
       @media (prefers-reduced-motion: reduce) {
         .x-reveal { opacity: 1; transform: none; transition: none; }
-        .x-sheet__box, .x-sheet__veil, .x-cat__img img { transition: none; }
+        .x-sheet__box, .x-sheet__veil, .x-ph img, .x-ob__pane { transition: none; animation: none; }
       }
     </style>
   </head>
-  <body>
+  <body data-mode="novice">
     <div class="x-page" id="top">
       <header class="x-bar">
         <div class="x-wrap x-bar__in">
           <a class="x-logo" href="#top" aria-label="文玩图鉴 回到顶部"><span class="x-seal" aria-hidden="true"><span>图</span><span>鉴</span></span><b>文玩图鉴</b></a>
-          <nav class="x-nav" aria-label="章节">
-            <a href="#know">认识</a><a href="#guide">向导</a><a href="#atlas">图鉴</a><a href="#ten">十玩</a><a href="#terms">术语</a><a href="#pits">避坑</a>
-          </nav>
+          <nav class="x-nav" id="nav" aria-label="章节"></nav>
+          <div class="x-switch">
+            <div class="x-seg" role="group" aria-label="版本切换">
+              <button type="button" id="m-novice" aria-pressed="true">新手版</button>
+              <button type="button" id="m-expert" aria-pressed="false">资深版</button>
+            </div>
+            <button class="x-again" type="button" id="re-ob">重新引导</button>
+          </div>
         </div>
       </header>
 
-      <main>
-        <!-- 壹 hero -->
-        <section class="x-hero" aria-label="文玩图鉴">
-          <img src="hero.jpg" alt="书房案头静物：文玩核桃、手串、玉件、紫砂壶、折扇与砚台" />
-          <div class="x-wrap x-hero__copy">
-            <p class="x-hero__no">壹</p>
-            <h1>文玩图鉴</h1>
-            <p class="x-en">Wenwan Atlas</p>
-            <p class="x-hero__tag">识其材，知其养，避其坑。</p>
-            <p class="x-hero__sub">一本给所有人的文玩入门与查阅手册——不卖货，只讲清楚。</p>
-            <div class="x-hero__btns">
-              <a class="x-btn x-btn--red" href="#guide">我是新手，帮我挑 <span class="x-arrow" aria-hidden="true">→</span></a>
-              <a class="x-btn x-btn--ghost" href="#atlas">直接查图鉴</a>
-            </div>
+      <main id="main">
+        <!-- 新手版 欢迎 -->
+        <section class="x-welcome" data-only="novice" id="n-hi">
+          <div class="x-wrap">
+            <p class="x-en">新手版 · For Beginners</p>
+            <h1>文玩不难，先从一件喜欢的开始。</h1>
+            <p class="sub">识其材，知其养，避其坑。一本给所有人的文玩入门与查阅手册——不卖货，只讲清楚。</p>
+            <div class="x-rule"></div>
           </div>
-          <span class="x-cap">示意图 · AI 生成</span>
+        </section>
+        <!-- 资深版 欢迎 -->
+        <section class="x-welcome" data-only="expert" id="e-hi">
+          <div class="x-wrap">
+            <p class="x-en">资深版 · For Collectors</p>
+            <h1>器以藏礼，物见其人。</h1>
+            <p class="sub">——看精品标准、看稀缺、看门道。</p>
+            <div class="x-rule"></div>
+          </div>
         </section>
 
-        <!-- 贰 know -->
-        <section class="x-sec" id="know">
+        <section class="x-sec" data-only="novice" id="top6" data-label="入门">
           <div class="x-wrap">
             <div class="x-head x-reveal">
-              <p class="x-head__no"><b>贰</b><span class="x-en">Three Minutes</span></p>
+              <p class="x-head__no"><b></b><span class="x-en">Top 6 for Beginners</span></p>
+              <h2>新手入门 TOP 6</h2>
+              <p class="x-lead">最推荐的六件，理由一句话。轻点查看详情。</p>
+            </div>
+            <div class="x-top6" id="top6-list"></div>
+          </div>
+        </section>
+
+        <section class="x-sec" data-only="novice" id="must3" data-label="必读">
+          <div class="x-wrap">
+            <div class="x-head x-reveal">
+              <p class="x-head__no"><b></b><span class="x-en">Three Things First</span></p>
+              <h2>新手必读三件事</h2>
+            </div>
+            <div class="x-three">
+              <article class="x-col x-reveal"><p class="x-col__n">一</p><h3>先花小钱练眼</h3><p>第一件控制在几百元内。</p></article>
+              <article class="x-col x-reveal"><p class="x-col__n">二</p><h3>认准证书</h3><p>玉石类在 NGTC 等机构官网核验编号。</p></article>
+              <article class="x-col x-reveal"><p class="x-col__n">三</p><h3>远离话术</h3><p>「捡漏」「源头工厂」「开光」都是营销。</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" data-only="novice" id="steps" data-label="盘玩">
+          <div class="x-wrap">
+            <div class="x-head x-reveal">
+              <p class="x-head__no"><b></b><span class="x-en">Five Steps</span></p>
+              <h2>新手五步盘玩法</h2>
+              <p class="x-lead">以菩提为例。</p>
+            </div>
+            <ol class="x-steps">
+              <li class="x-reveal"><b>①</b><p>买回先刷净浮灰</p></li>
+              <li class="x-reveal"><b>②</b><p>前两周戴手套 / 棉布盘，避免汗渍</p></li>
+              <li class="x-reveal"><b>③</b><p>不要泡水、不要暴晒</p></li>
+              <li class="x-reveal"><b>④</b><p>一个月后再徒手盘</p></li>
+              <li class="x-reveal"><b>⑤</b><p>定期拍照对比，看包浆变化</p></li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="x-sec" data-only="novice" id="pits" data-label="避坑">
+          <div class="x-wrap">
+            <div class="x-head x-reveal">
+              <p class="x-head__no"><b></b><span class="x-en">Five Pitfalls</span></p>
+              <h2>新手避坑五条</h2>
+            </div>
+            <ol class="x-pits">
+              <li class="x-reveal"><b>1</b><p>直播间「捡漏」「源头工厂」「一口价秒杀」九成是话术，越便宜越要警惕。</p></li>
+              <li class="x-reveal"><b>2</b><p>贵重玉石要求国检证书（NGTC 等），并在机构官网核验编号。</p></li>
+              <li class="x-reveal"><b>3</b><p>不信「功效」：开光、能量、治病都没有科学依据。</p></li>
+              <li class="x-reveal"><b>4</b><p>先买便宜的入门款练眼，不要一上来就买高价。</p></li>
+              <li class="x-reveal"><b>5</b><p>牙角类受保护物种一律不碰。</p></li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="x-sec" data-only="novice" id="know" data-label="认识">
+          <div class="x-wrap">
+            <div class="x-head x-reveal">
+              <p class="x-head__no"><b></b><span class="x-en">Three Minutes</span></p>
               <h2>三分钟认识文玩</h2>
             </div>
-            <div class="x-cols">
-              <article class="x-col x-reveal">
-                <p class="x-col__n">一</p>
-                <h3>文玩</h3>
-                <p>指可以上手把玩、佩戴、陈设，带有传统文化意味的小件器物。源于文人书房的「文房清玩」，明清时盛行，今天已普及到寻常百姓家。</p>
-              </article>
-              <article class="x-col x-reveal">
-                <p class="x-col__n">二</p>
-                <h3>与古玩的区别</h3>
-                <p>文玩重材质、工艺与盘玩的乐趣，多为当代物件；古玩重年代、真伪与传承。</p>
-              </article>
-              <article class="x-col x-reveal">
-                <p class="x-col__n">三</p>
-                <h3>「盘玩」</h3>
-                <p>长期用手摩挲、佩戴，物件表面形成一层温润光泽，叫「包浆」。这是文玩独有的乐趣——东西会随你一起变化。</p>
-              </article>
+            <div class="x-three">
+              <article class="x-col x-reveal"><p class="x-col__n">一</p><h3>文玩</h3><p>指可以上手把玩、佩戴、陈设，带有传统文化意味的小件器物。源于文人书房的「文房清玩」，明清时盛行，今天已普及到寻常百姓家。</p></article>
+              <article class="x-col x-reveal"><p class="x-col__n">二</p><h3>与古玩的区别</h3><p>文玩重材质、工艺与盘玩的乐趣，多为当代物件；古玩重年代、真伪与传承。</p></article>
+              <article class="x-col x-reveal"><p class="x-col__n">三</p><h3>「盘玩」</h3><p>长期用手摩挲、佩戴，物件表面形成一层温润光泽，叫「包浆」。这是文玩独有的乐趣——东西会随你一起变化。</p></article>
             </div>
           </div>
         </section>
 
-        <!-- 叁 guide -->
-        <section class="x-sec x-sec--tint" id="guide">
+        <section class="x-sec" data-only="expert" id="prem" data-label="精品">
           <div class="x-wrap">
             <div class="x-head x-reveal">
-              <p class="x-head__no"><b>叁</b><span class="x-en">Beginner's Guide</span></p>
-              <h2>新手向导</h2>
-              <p class="x-lead">回答三个问题，可只选一两项。点选后下方即给出推荐，轻点可查看详情。</p>
+              <p class="x-head__no"><b></b><span class="x-en">The Standard of Excellence</span></p>
+              <h2>精品标准</h2>
+              <p class="x-lead">每类讲清「什么算顶级」。</p>
             </div>
-            <div class="x-wiz" id="wiz"></div>
-            <div class="x-wiz__out" id="wiz-out" aria-live="polite"></div>
+            <div class="x-prems" id="prem-list"></div>
           </div>
         </section>
 
-        <!-- 肆 categories + atlas -->
-        <section class="x-sec" id="cats">
+        <section class="x-sec" data-only="expert" id="must" data-label="必知">
           <div class="x-wrap">
             <div class="x-head x-reveal">
-              <p class="x-head__no"><b>肆</b><span class="x-en">Four Categories</span></p>
-              <h2>四大门类</h2>
-              <p class="x-lead">二十四个核心品类，按材质分作四门。</p>
+              <p class="x-head__no"><b></b><span class="x-en">What Collectors Know</span></p>
+              <h2>资深必知</h2>
             </div>
-            <div class="x-cats" id="cat-list"></div>
-            <div hidden id="cat-imgs">
-              <img data-k="wood" src="cat-wood-seed.jpg" alt="檀木与星月菩提手串、文玩核桃与橄榄核" loading="lazy" />
-              <img data-k="jade" src="cat-jade-gem.jpg" alt="翡翠手镯、和田玉籽料、南红、琥珀与绿松石" loading="lazy" />
-              <img data-k="bone" src="cat-bone-horn.jpg" alt="鹿角片、砗磲珠、牦牛骨珠与角梳" loading="lazy" />
-              <img data-k="misc" src="cat-misc.jpg" alt="砚台、毛笔、紫砂壶、建盏、葫芦与印石" loading="lazy" />
-            </div>
+            <ul class="x-know" id="know-list"></ul>
+          </div>
+        </section>
 
-            <div class="x-atlas" id="atlas">
-              <div class="x-atlas__h">
-                <h3>图鉴</h3>
-                <p class="x-count" id="count" aria-live="polite"></p>
+        <section class="x-sec" id="atlas" data-label="图鉴">
+          <div class="x-wrap">
+            <div class="x-head x-reveal">
+              <p class="x-head__no"><b></b><span class="x-en">The Atlas · 24 Entries</span></p>
+              <h2>图鉴</h2>
+              <p class="x-lead">二十四个核心品类，按材质分作四门：树籽木质、玉翠宝石、牙骨角、杂项。</p>
+            </div>
+            <div class="x-atlas__h">
+              <h3>全部词条</h3>
+              <p class="x-count" id="count" aria-live="polite"></p>
+            </div>
+            <div class="x-tools">
+              <div class="x-search">
+                <input id="q" type="search" aria-label="搜索图鉴" placeholder="搜索名称、别名或描述，如「紫檀」「包浆」" autocomplete="off" />
+                <button type="button" id="q-clear" aria-label="清除搜索" hidden>×</button>
               </div>
-              <div class="x-tools">
-                <div class="x-search">
-                  <input id="q" type="search" aria-label="搜索图鉴" placeholder="搜索名称、别名或描述，如「紫檀」「包浆」" autocomplete="off" />
-                  <button type="button" id="q-clear" aria-label="清除搜索" hidden>×</button>
-                </div>
-                <div class="x-filters" id="filters" role="group" aria-label="筛选"></div>
-              </div>
-              <div class="x-grid" id="grid"></div>
-              <p class="x-fine" style="margin-top:28px">说明：价位只给「入门门槛」档位（低/中/高），不给具体价格——行情波动大、真假混杂，写死数字反而误导。识别要点为通用经验，贵重物品以权威机构（如 NGTC 国家珠宝玉石检测中心）证书为准。</p>
+              <div class="x-filters" id="filters" role="group" aria-label="筛选"></div>
             </div>
+            <div id="bone-warn"></div>
+            <div class="x-grid" id="grid"></div>
+            <p class="x-fine" style="margin-top:28px">说明：价位只给「入门门槛」档位（低/中/高），不给具体价格——行情波动大、真假混杂，写死数字反而误导。识别要点为通用经验，贵重物品以权威机构（如 NGTC 国家珠宝玉石检测中心）证书为准。</p>
           </div>
         </section>
 
-        <!-- 伍 ten -->
-        <section class="x-sec x-sec--tint" id="ten">
+        <section class="x-sec" id="terms" data-label="术语">
           <div class="x-wrap">
             <div class="x-head x-reveal">
-              <p class="x-head__no"><b>伍</b><span class="x-en">The Ten Pastimes</span></p>
+              <p class="x-head__no"><b></b><span class="x-en">Glossary</span></p>
+              <h2>术语速查</h2>
+            </div>
+            <dl class="x-terms" id="term-list"></dl>
+          </div>
+        </section>
+
+        <section class="x-sec" data-only="novice" id="ten" data-label="十玩">
+          <div class="x-wrap">
+            <div class="x-head x-reveal">
+              <p class="x-head__no"><b></b><span class="x-en">The Ten Pastimes</span></p>
               <h2>中华十玩</h2>
             </div>
             <div class="x-ten">
@@ -490,31 +634,14 @@
           </div>
         </section>
 
-        <!-- 陆 terms -->
-        <section class="x-sec" id="terms">
+        <section class="x-sec" data-only="expert" id="redline" data-label="合规">
           <div class="x-wrap">
             <div class="x-head x-reveal">
-              <p class="x-head__no"><b>陆</b><span class="x-en">Glossary</span></p>
-              <h2>术语速查</h2>
+              <p class="x-head__no"><b></b><span class="x-en">Red Lines</span></p>
+              <h2>合规红线</h2>
+              <p class="x-lead">出土文物禁止私下交易；象牙、犀角、玳瑁、鹤顶红等禁止买卖。</p>
             </div>
-            <dl class="x-terms" id="term-list"></dl>
-          </div>
-        </section>
-
-        <!-- 柒 pitfalls -->
-        <section class="x-sec x-sec--tint" id="pits">
-          <div class="x-wrap">
-            <div class="x-head x-reveal">
-              <p class="x-head__no"><b>柒</b><span class="x-en">Five Pitfalls</span></p>
-              <h2>新手避坑五条</h2>
-            </div>
-            <ol class="x-pits">
-              <li class="x-reveal"><b>1</b><p>直播间「捡漏」「源头工厂」「一口价秒杀」九成是话术，越便宜越要警惕。</p></li>
-              <li class="x-reveal"><b>2</b><p>贵重玉石要求国检证书（NGTC 等），并在机构官网核验编号。</p></li>
-              <li class="x-reveal"><b>3</b><p>不信「功效」：开光、能量、治病都没有科学依据。</p></li>
-              <li class="x-reveal"><b>4</b><p>先买便宜的入门款练眼，不要一上来就买高价。</p></li>
-              <li class="x-reveal"><b>5</b><p>牙角类受保护物种一律不碰。</p></li>
-            </ol>
+            <div id="redline-box" class="x-reveal"></div>
           </div>
         </section>
       </main>
@@ -525,14 +652,16 @@
           <div>
             <h2>关于本站</h2>
             <ul>
-              <li>版本 v1 · 2026-12-30</li>
-              <li>图片为 AI 生成的示意图，不代表具体品种的真实外观；后续版本会替换为真实标本照片。</li>
+              <li>版本 v2 · 2026-12-30</li>
+              <li>图片均为真实实物照片，来自 Wikimedia Commons 等开放许可图库与博物馆开放图像，按各自许可署名使用。</li>
               <li>内容整理自公开资料，欢迎纠错。</li>
             </ul>
           </div>
-          <nav class="x-foot__links" aria-label="回到章节">
-            <a href="#top">回到顶部</a><a href="#know">认识</a><a href="#guide">向导</a><a href="#atlas">图鉴</a><a href="#ten">十玩</a><a href="#terms">术语</a><a href="#pits">避坑</a>
-          </nav>
+          <div>
+            <h2>图片来源</h2>
+            <ul class="x-credits" id="credits"></ul>
+          </div>
+          <nav class="x-foot__links" id="foot-nav" aria-label="回到章节"></nav>
         </div>
       </footer>
     </div>
@@ -552,54 +681,134 @@
       </div>
     </div>
 
+    <div class="x-ob is-on" id="ob" aria-label="进站引导">
+      <img class="x-ob__bg" src="jianzhan.jpg" alt="" aria-hidden="true" />
+      <div class="x-ob__bar">
+        <button class="x-ob__back" type="button" id="ob-back" hidden>← 返回</button>
+        <span class="x-ob__step" id="ob-step">1 / 3</span>
+        <div class="x-ob__prog" id="ob-prog" aria-hidden="true"><span class="is-on"></span><span></span><span></span></div>
+        <button class="x-ob__skip" type="button" id="ob-skip">跳过</button>
+      </div>
+      <div class="x-ob__in" id="ob-in"></div>
+    </div>
+
+    <div hidden id="bank">
+      <img data-k="xingyue" src="xingyue.jpg" alt="星月菩提佛珠" loading="lazy" />
+      <img data-k="jingang" src="jingang.jpg" alt="金刚菩提念珠" loading="lazy" />
+      <img data-k="ganlan" src="ganlan.jpg" alt="清代雕橄榄核舟" loading="lazy" />
+      <img data-k="huli" src="huli.jpg" alt="17 世纪黄花梨木柜，檀香山艺术博物馆藏" loading="lazy" />
+      <img data-k="chenxiang" src="chenxiang.jpg" alt="上等沉香" loading="lazy" />
+      <img data-k="qinan" src="qinan.jpg" alt="高端奇楠沉香" loading="lazy" />
+      <img data-k="feicui" src="feicui.jpg" alt="香港摩罗街旧货市场的翡翠手镯" loading="lazy" />
+      <img data-k="hetian" src="hetian.jpg" alt="清乾隆和田玉（软玉）佛手，檀香山艺术博物馆藏" loading="lazy" />
+      <img data-k="nanhong" src="nanhong.jpg" alt="红玛瑙珠" loading="lazy" />
+      <img data-k="songshi" src="songshi.jpg" alt="湖北绿松石原矿" loading="lazy" />
+      <img data-k="mila" src="mila.jpg" alt="波罗的海琥珀珠" loading="lazy" />
+      <img data-k="shuijing" src="shuijing.jpg" alt="水晶晶簇" loading="lazy" />
+      <img data-k="cheqv" src="cheqv.jpg" alt="砗磲贝壳内面" loading="lazy" />
+      <img data-k="gu" src="gu.jpg" alt="牦牛骨雕" loading="lazy" />
+      <img data-k="jiao" src="jiao.jpg" alt="中国南方鹿角雕件，赛努奇博物馆藏" loading="lazy" />
+      <img data-k="zisha" src="zisha.jpg" alt="陈鸣远《松段壶》，清代" loading="lazy" />
+      <img data-k="jianzhan" src="jianzhan.jpg" alt="南宋建窑兔毫釉茶碗，大都会艺术博物馆藏" loading="lazy" />
+      <img data-k="shan" src="shan.jpg" alt="折扇，洛杉矶郡艺术博物馆藏" loading="lazy" />
+      <img data-k="yan" src="yan.jpg" alt="清代端砚" loading="lazy" />
+      <img data-k="yinshi" src="yinshi.jpg" alt="清代石质印章" loading="lazy" />
+      <img data-k="shi" src="shi.jpg" alt="清代太湖石配红木座，普林斯顿大学艺术博物馆藏" loading="lazy" />
+      <img data-k="biyan" src="biyan.jpg" alt="清代玉鼻烟壶" loading="lazy" />
+      <img data-k="jixue" src="jixue.jpg" alt="晚清鸡血石印，大都会艺术博物馆藏" loading="lazy" />
+    </div>
+
     <script src="hark.js"></script>
     <script>
+      var FIT = { gu: 1, huli: 1, jiao: 1, shi: 1, jixue: 1, hetian: 1 };
+      var CAP = { nanhong: "红玛瑙珠，示例" };
+      var CREDITS = [
+        ["xingyue", "星月菩提", "无相见贤", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%E6%98%9F%E6%9C%88%E8%8F%A9%E6%8F%90%E4%BD%9B%E7%8F%A0.jpg"],
+        ["jingang", "金刚菩提", "Merasmita", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:RudrakshaBeads.jpg"],
+        ["ganlan", "橄榄核雕", "Chen Zuzhang", "OGDL-Taiwan-1.0", "https://commons.wikimedia.org/wiki/File:%E9%9B%95%E6%A9%84%E6%AC%96%E6%A0%B8%E8%88%9F.png"],
+        ["huli", "海南黄花梨", "Hiart", "CC0", "https://commons.wikimedia.org/wiki/File:Huanghuali_wood_cabinet,_17th_century,_Honolulu_Academy_of_Arts.jpg"],
+        ["chenxiang", "沉香", "Hafizmuar at English Wikipedia", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Agarwood_top_grade.jpg"],
+        ["qinan", "奇楠沉香", "Prof. sc. gen. Stephan Alexander Peter", "CC0", "https://commons.wikimedia.org/wiki/File:Highend_Agarwood_Kyara.jpg"],
+        ["feicui", "翡翠", "Tungsainamho", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_Upper_Lascar_Row_2nd_hand_market_Jadeite_bracelets.JPG"],
+        ["hetian", "和田玉", "Hiart", "CC0", "https://commons.wikimedia.org/wiki/File:Buddha%27s_hand_from_China,_Qing_dynasty,_Qianlong_period,_nephrite,_HAA.JPG"],
+        ["nanhong", "南红玛瑙（红玛瑙珠，示例）", "François Nguyen", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Red_agate_beads.jpg"],
+        ["cheqv", "砗磲", "Jacklee.", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Giant_clam_(Tridacna_gigas)_shell_(interior),_Singapore_-_20150907.jpg"],
+        ["gu", "牦牛骨 / 驼骨", "Didger48", "CC0", "https://commons.wikimedia.org/wiki/File:CitiPati_Yak_Bone_Carving.jpg"],
+        ["jiao", "鹿角 / 牛角", "Chatsam", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Cernuschi_andouiller_chine_meridional_bois_et_corne_de_cerf.jpg"],
+        ["zisha", "紫砂壶", "DvYang", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:%E3%80%8A%E6%9D%BE%E6%AE%B5%E5%A3%B6%E3%80%8B,_%E9%99%88%E9%B8%A3%E8%BF%9C%EF%BC%8C%E6%B8%85%E4%BB%A3%E3%80%82_Teapot_in_sharp_of_pine_stake,_Chen_Mingyuan,_Qing_Dynasty_(11943766864).jpg"],
+        ["jianzhan", "建盏", "博物馆开放图像", "CC0", "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9C%8B_%E5%8D%97%E5%AE%8B_%E5%BB%BA%E7%AA%AF_%E5%85%94%E6%AF%AB%E9%87%89%E8%8C%B6%E7%A2%97-Tea_Bowl_with_%E2%80%9CHare%E2%80%99s-Fur%E2%80%9D_Glaze_MET_DP372022.jpg"],
+        ["shan", "折扇", "博物馆开放图像", "Public domain", "https://commons.wikimedia.org/wiki/File:Folding_Fan_LACMA_M.84.254.jpg"],
+        ["yan", "端砚", "Windmemories", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20241025_Duan_Inkstone,_Qing_Dynasty.jpg"],
+        ["yinshi", "印石", "Gary Todd from Xinzheng, China", "CC0", "https://commons.wikimedia.org/wiki/File:Qing_Stone_Seals_(9887083693).jpg"],
+        ["shi", "赏石", "Daderot", "Public domain", "https://commons.wikimedia.org/wiki/File:Taihu_rock,_China,_Qing_dynasty,_limestone_with_hongmu_wood_base_-_Princeton_University_Art_Museum_-_DSC07081.jpg"],
+        ["biyan", "鼻烟壶", "Gary Lee Todd, Ph.D.", "CC0", "https://commons.wikimedia.org/wiki/File:Qing_Jade_Snuff_Bottle.jpg"],
+        ["songshi", "绿松石", "Lê Phạm Gia Hy", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Raw-hubei-turquoise.jpg"],
+        ["mila", "琥珀 / 蜜蜡", "Raulfj", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Baltic_amber_beads.jpg"],
+        ["shuijing", "水晶", "Didier Descouens", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Quartz_oisan.jpg"],
+        ["jixue", "昌化鸡血石", "博物馆开放图像", "CC0", "https://commons.wikimedia.org/wiki/File:%E6%99%9A%E6%B8%85_%E9%9B%9E%E8%A1%80%E7%9F%B3%E5%8D%B0-Seal_MET_2007_53_Strm1_crop.jpg"]
+      ];
       var CATS = [
-        { k: "wood", name: "树籽木质类", short: "树籽木质", en: "01 · Wood & Seed", img: "cat-wood-seed.jpg", alt: "檀木与星月菩提手串、文玩核桃与橄榄核" },
-        { k: "jade", name: "玉翠宝石类", short: "玉翠宝石", en: "02 · Jade & Gem", img: "cat-jade-gem.jpg", alt: "翡翠手镯、和田玉籽料、南红、琥珀与绿松石" },
-        { k: "bone", name: "牙骨角类", short: "牙骨角", en: "03 · Bone & Horn", img: "cat-bone-horn.jpg", alt: "鹿角片、砗磲珠、牦牛骨珠与角梳" },
-        { k: "misc", name: "杂项类", short: "杂项", en: "04 · Scholar's Objects", img: "cat-misc.jpg", alt: "砚台、毛笔、紫砂壶、建盏、葫芦与印石" }
+        { k: "wood", name: "树籽木质类", short: "树籽木质", en: "01 · Wood & Seed" },
+        { k: "jade", name: "玉翠宝石类", short: "玉翠宝石", en: "02 · Jade & Gem" },
+        { k: "bone", name: "牙骨角类", short: "牙骨角", en: "03 · Bone & Horn" },
+        { k: "misc", name: "杂项类", short: "杂项", en: "04 · Scholar's Objects" }
       ];
       var BONE_WARN = ["象牙、犀牛角、玳瑁、盔犀鸟头骨（鹤顶红）、部分珊瑚", "等受国家和 CITES 公约保护，禁止买卖。本站只做知识介绍，遇到此类商品请远离。猛犸象牙因属古生物化石可合法流通，但常被用来「洗白」现代象牙，需谨慎。"];
       var E = [
-        { n: 1, c: "wood", ch: "星", name: "星月菩提", meta: [["别名", "星月"], ["植物", "棕榈科黄藤属植物的种子"]], what: "表面白色、布满小黑点（星）和一个凹陷（月），最普及的入门手串。", look: "密度高、月孔正、星点均匀；海南籽质量口碑较好；顺白、无漂白。", care: "先用干净手套或棉布盘，避免汗手和水；颜色会从白慢慢变黄、变红。", trap: "漂白、上蜡上油冒充「老籽」；人为快速做色。", s: 5, g: "低" },
-        { n: 2, c: "wood", ch: "刚", name: "金刚菩提", meta: [["别名", "金刚"], ["植物", "杜英属植物果核（印度尼西亚、尼泊尔为主要产地）"]], what: "纹路深而立体，常以「瓣」数区分（五瓣最常见）。", look: "尼泊尔大金刚、印尼小金刚；纹路清晰、肉厚、颗颗一致。", care: "先用猪鬃刷刷纹路，避免直接上油；新籽易干裂需防风防晒。", trap: "染色、上油；「双龙」「一线天」等异形价高需看清是否拼接。", s: 4, g: "低-中" },
-        { n: 3, c: "wood", ch: "凤", name: "凤眼菩提", meta: [["产地", "尼泊尔产为正统（植物学来源说法不一）"]], what: "每颗珠子上有一个「眼」状纹。", look: "眼纹清晰、肉厚、颜色均匀。", care: "手盘即可，颜色由浅黄转红润。", trap: "漂白、染色。", s: 5, g: "低" },
-        { n: 4, c: "wood", ch: "核", name: "文玩核桃", meta: [["别名", "手核桃、掌珠"]], what: "经挑选配对、在掌中转动的核桃。四大名核：狮子头、官帽、公子帽、鸡心。", look: "「配对」最重要——两颗大小、纹路、重量、形状越接近越好；尖、底、边是否完整；纹路深浅。", care: "新核桃先刷后盘，避免一上来就上油；防裂防潮。", trap: "拼接、填补、二次做尖；机器批量「配对」冒充精配。", s: 4, g: "低-高（精品价格跨度极大）", gk: "低-高" },
-        { n: 5, c: "wood", ch: "榄", name: "橄榄核雕", meta: [], what: "用乌榄核雕刻的微雕，苏州舟山核雕是国家级非遗。", look: "手工与机雕区分——手工刀痕有力、细节自然，机雕线条重复且浅。", care: "手盘，避免水泡，颜色会转红亮。", trap: "机雕冒充手工；染色。", s: 4, g: "低（机雕）-高（名家）", gk: "低-高" },
-        { n: 6, c: "wood", ch: "葫", name: "手捻葫芦", meta: [], what: "小于约 8 厘米的小葫芦，越小越难得，上五玩之一，谐音「福禄」。", look: "形正、皮质好、无霉斑；自然长成、未经打磨修形的更好。", care: "手盘，从浅黄盘到橙红。", trap: "打磨修形、染色做旧。", s: 5, g: "低" },
-        { n: 7, c: "wood", ch: "檀", name: "小叶紫檀", meta: [["学名", "檀香紫檀，产于印度南部"]], what: "最经典的木质手串之一，密度高，久置氧化后呈深紫黑。", look: "牛毛纹、金星（并非越多越好，看个人喜好）、油性与密度（入水即沉）。", care: "初期避免汗水，可先戴手套盘；表面会生成柔和光泽。", trap: "用血檀（非洲紫檀）冒充、染色；「水浸出红色」不能作为真伪依据。", s: 3, g: "中" },
-        { n: 8, c: "wood", ch: "梨", name: "海南黄花梨", meta: [["学名", "降香黄檀"]], what: "明式家具名材，纹理行云流水，「鬼脸」纹为特色。", look: "产地与新老料；纹理、油性、香气（微辛）。", care: "手盘即可，越盘越透亮。", trap: "越南黄花梨冒充海南料（两者同为降香黄檀属，但价格差很多）、「大果紫檀」冒充。", s: 2, g: "高" },
-        { n: 9, c: "wood", ch: "沉", name: "沉香", meta: [], what: "瑞香科沉香属树木受伤后分泌的树脂与木质的结合体，不是一种木头。按产区分惠安系、星洲系等；奇楠为顶级。", look: "含油量（沉水/半沉/浮水）、香气层次（常温微香、上手后更明显）、结香类型。", care: "避免香水、化妆品和长时间暴晒；不要接触水。", trap: "注油、泡香精、人工种植快速结香冒充野生。", s: 2, g: "中-高" },
-        { n: 10, c: "wood", ch: "柏", name: "崖柏", meta: [], what: "柏科崖柏属，太行山「崖柏」多为侧柏的老根料，香气浓郁。", look: "香气醇正、油性足、瘤疤纹路。", care: "手盘，香气会慢慢变柔和。", trap: "泡油、喷香精；野生崖柏为国家保护植物，市面流通多为侧柏，注意说明与来源。", s: 3, g: "低-中" },
-        { n: 11, c: "jade", ch: "翠", name: "翡翠", meta: [["矿物", "以硬玉为主的辉石类集合体，主产缅甸"]], what: "「玉中之王」，看种、水、色、工。", look: "种（结构细腻度，玻璃种>冰种>糯种>豆种）、水（透明度）、色（绿、紫罗兰、黄翡等）、裂与棉。", care: "避免磕碰和高温，常戴即可。", trap: "B 货（酸洗充胶）、C 货（染色）、B+C；务必看国检证书。", s: 3, g: "低-极高" },
-        { n: 12, c: "jade", ch: "玉", name: "和田玉", meta: [["矿物", "透闪石玉（软玉）"]], what: "中国玉文化核心。「和田玉」在国家标准中是矿物名称，不限新疆产地，俄料、青海料、韩料都可叫和田玉。", look: "籽料>山流水>山料；油润度、细腻度、白度。", care: "常上手，避免化学品。", trap: "「和田玉」不等于新疆和田产；籽料滚料（机器滚出的假皮）、染皮。", s: 3, g: "中-极高" },
-        { n: 13, c: "jade", ch: "红", name: "南红玛瑙", meta: [["产地", "云南保山、四川凉山、甘肃迭部等"]], what: "红色系玛瑙，颜色有柿子红、锦红、玫瑰红等。", look: "颜色均匀、无裂、肉质细腻胶感好。", care: "几乎不用养，避免磕碰。", trap: "染色玛瑙、烧红冒充；「满色无裂」高价货需证书。", s: 4, g: "低-中" },
-        { n: 14, c: "jade", ch: "松", name: "绿松石", meta: [["产地", "湖北十堰（竹山、郧阳）为优质产区"]], what: "古老的玉石，铁线（黑色纹）是特征之一。", look: "瓷度（硬度/致密度）高、颜色正蓝或蓝绿、铁线自然。", care: "怕油、怕汗、怕化学品，初戴可戴手套。", trap: "注胶、染色、压制松石（粉末压制）、塑料仿；瓷度低的「面松」多经过优化。", s: 3, g: "低-中" },
-        { n: 15, c: "jade", ch: "珀", name: "琥珀 / 蜜蜡", meta: [], what: "古代树脂石化而成的有机宝石，不透明的叫蜜蜡、透明的叫琥珀，主产波罗的海、缅甸（缅甸琥珀称缅珀）。", look: "天然原矿与压制、优化（加温、烤色）区分；比重轻，饱和盐水中可浮。", care: "硬度低，怕高温、酒精、香水，避免磕碰。", trap: "压制琥珀、树脂仿品、柯巴脂冒充；证书注明「优化/处理」要留意。", s: 3, g: "中" },
-        { n: 16, c: "jade", ch: "晶", name: "水晶", meta: [], what: "二氧化硅晶体，白水晶、紫水晶、黄水晶、发晶、粉晶等。", look: "净度、颜色、内含物（发晶看发丝）。", care: "几乎不用养。", trap: "玻璃、熔炼水晶冒充；黄水晶多为紫晶加热；「能量」「功效」说法无科学依据。", s: 5, g: "低" },
-        { n: 17, c: "bone", ch: "磲", name: "砗磲", meta: [], what: "大型海洋双壳贝类的壳，佛教七宝之一。", note: "活体及部分种类受保护，市场上「化石砗磲」与人工养殖有区别，购买需确认合法来源。", look: "白度、细腻度、纹路。", s: 3, g: "低-中" },
-        { n: 18, c: "bone", ch: "骨", name: "牦牛骨 / 驼骨", meta: [], what: "常见的骨雕材料，价格亲民。", look: "骨质细腻、雕工；表面的天然血丝与毛孔是骨制品特征。", care: "手盘会泛黄。", trap: "树脂、塑料仿。", s: 4, g: "低" },
-        { n: 19, c: "bone", ch: "角", name: "鹿角 / 牛角", meta: [], what: "常做把件、梳子、挂件。", look: "质地与纹理。", s: 4, g: "低" },
-        { n: 20, c: "misc", ch: "壶", name: "紫砂壶", meta: [["产地", "江苏宜兴"]], what: "用紫砂泥（紫泥、朱泥、段泥等）制成的茶壶，下五玩之一。", look: "泥料、做工（全手工/半手工/灌浆）、器型（石瓢、西施、仿古等）；出水顺畅、壶盖严丝合缝。", care: "一壶尽量只泡一种茶；用后清空晾干，勿用洗涤剂。", trap: "化工壶（添加色料）、灌浆壶冒充手工、假冒名家款与证书。", s: 3, g: "中-极高" },
-        { n: 21, c: "misc", ch: "盏", name: "建盏", meta: [["产地", "福建建阳"]], what: "宋代名器，黑釉茶盏，釉面有兔毫、油滴、曜变等窑变。", look: "釉面纹理、器型、铁胎厚重、底足露胎。", care: "使用后清洗晾干即可，长期使用釉面会更温润。", trap: "化工釉、电窑批量品冒充柴烧/名家。", s: 4, g: "低-中" },
-        { n: 22, c: "misc", ch: "扇", name: "折扇", meta: [], what: "扇骨与扇面结合的雅玩，扇骨常用竹、紫檀、象牙（禁）等，下五玩之一。", look: "扇骨材质与雕刻（留青等）、扇面书画、开合手感。", s: 4, g: "低-高" },
-        { n: 23, c: "misc", ch: "砚", name: "文房四宝与印石", meta: [], what: "笔、墨、纸、砚；四大名砚为端砚、歙砚、洮砚、澄泥砚；印石有寿山（田黄）、青田、昌化（鸡血石）、巴林。", look: "砚看石质与发墨；印石看温润度与色。", trap: "田黄、鸡血石仿品极多，高价务必鉴定。", s: 3, g: "低-极高" },
-        { n: 24, c: "misc", ch: "石", name: "赏石", meta: [], what: "自然形成、供观赏的石头。四大名石：灵璧石、太湖石、英石、昆石；审美标准「瘦、皱、漏、透」。", look: "形态、质地、声音（灵璧石敲击有金属声）。", trap: "人工雕琢、酸洗冒充天然。", s: 3, g: "低-高" }
+        { n: 1, c: "wood", ch: "星", p: ["xingyue"], name: "星月菩提", meta: [["别名", "星月"], ["植物", "棕榈科黄藤属植物的种子"]], what: "表面白色、布满小黑点（星）和一个凹陷（月），最普及的入门手串。", look: "密度高、月孔正、星点均匀；海南籽质量口碑较好；顺白、无漂白。", care: "先用干净手套或棉布盘，避免汗手和水；颜色会从白慢慢变黄、变红。", trap: "漂白、上蜡上油冒充「老籽」；人为快速做色。", s: 5, g: "低" },
+        { n: 2, c: "wood", ch: "刚", p: ["jingang"], name: "金刚菩提", meta: [["别名", "金刚"], ["植物", "杜英属植物果核（印度尼西亚、尼泊尔为主要产地）"]], what: "纹路深而立体，常以「瓣」数区分（五瓣最常见）。", look: "尼泊尔大金刚、印尼小金刚；纹路清晰、肉厚、颗颗一致。", care: "先用猪鬃刷刷纹路，避免直接上油；新籽易干裂需防风防晒。", trap: "染色、上油；「双龙」「一线天」等异形价高需看清是否拼接。", s: 4, g: "低-中" },
+        { n: 3, c: "wood", ch: "凤", p: [], name: "凤眼菩提", meta: [["产地", "尼泊尔产为正统（植物学来源说法不一）"]], what: "每颗珠子上有一个「眼」状纹。", look: "眼纹清晰、肉厚、颜色均匀。", care: "手盘即可，颜色由浅黄转红润。", trap: "漂白、染色。", s: 5, g: "低" },
+        { n: 4, c: "wood", ch: "核", p: [], name: "文玩核桃", meta: [["别名", "手核桃、掌珠"]], what: "经挑选配对、在掌中转动的核桃。四大名核：狮子头、官帽、公子帽、鸡心。", look: "「配对」最重要——两颗大小、纹路、重量、形状越接近越好；尖、底、边是否完整；纹路深浅。", care: "新核桃先刷后盘，避免一上来就上油；防裂防潮。", trap: "拼接、填补、二次做尖；机器批量「配对」冒充精配。", s: 4, g: "低-高（精品价格跨度极大）", gk: "低-高" },
+        { n: 5, c: "wood", ch: "榄", p: ["ganlan"], name: "橄榄核雕", meta: [], what: "用乌榄核雕刻的微雕，苏州舟山核雕是国家级非遗。", look: "手工与机雕区分——手工刀痕有力、细节自然，机雕线条重复且浅。", care: "手盘，避免水泡，颜色会转红亮。", trap: "机雕冒充手工；染色。", s: 4, g: "低（机雕）-高（名家）", gk: "低-高" },
+        { n: 6, c: "wood", ch: "葫", p: [], name: "手捻葫芦", meta: [], what: "小于约 8 厘米的小葫芦，越小越难得，上五玩之一，谐音「福禄」。", look: "形正、皮质好、无霉斑；自然长成、未经打磨修形的更好。", care: "手盘，从浅黄盘到橙红。", trap: "打磨修形、染色做旧。", s: 5, g: "低" },
+        { n: 7, c: "wood", ch: "檀", p: [], name: "小叶紫檀", meta: [["学名", "檀香紫檀，产于印度南部"]], what: "最经典的木质手串之一，密度高，久置氧化后呈深紫黑。", look: "牛毛纹、金星（并非越多越好，看个人喜好）、油性与密度（入水即沉）。", care: "初期避免汗水，可先戴手套盘；表面会生成柔和光泽。", trap: "用血檀（非洲紫檀）冒充、染色；「水浸出红色」不能作为真伪依据。", s: 3, g: "中" },
+        { n: 8, c: "wood", ch: "梨", p: ["huli"], name: "海南黄花梨", meta: [["学名", "降香黄檀"]], what: "明式家具名材，纹理行云流水，「鬼脸」纹为特色。", look: "产地与新老料；纹理、油性、香气（微辛）。", care: "手盘即可，越盘越透亮。", trap: "越南黄花梨冒充海南料（两者同为降香黄檀属，但价格差很多）、「大果紫檀」冒充。", s: 2, g: "高" },
+        { n: 9, c: "wood", ch: "沉", p: ["chenxiang"], name: "沉香", meta: [], what: "瑞香科沉香属树木受伤后分泌的树脂与木质的结合体，不是一种木头。按产区分惠安系、星洲系等；奇楠为顶级。", look: "含油量（沉水/半沉/浮水）、香气层次（常温微香、上手后更明显）、结香类型。", care: "避免香水、化妆品和长时间暴晒；不要接触水。", trap: "注油、泡香精、人工种植快速结香冒充野生。", s: 2, g: "中-高" },
+        { n: 10, c: "wood", ch: "柏", p: [], name: "崖柏", meta: [], what: "柏科崖柏属，太行山「崖柏」多为侧柏的老根料，香气浓郁。", look: "香气醇正、油性足、瘤疤纹路。", care: "手盘，香气会慢慢变柔和。", trap: "泡油、喷香精；野生崖柏为国家保护植物，市面流通多为侧柏，注意说明与来源。", s: 3, g: "低-中" },
+        { n: 11, c: "jade", ch: "翠", p: ["feicui"], name: "翡翠", meta: [["矿物", "以硬玉为主的辉石类集合体，主产缅甸"]], what: "「玉中之王」，看种、水、色、工。", look: "种（结构细腻度，玻璃种>冰种>糯种>豆种）、水（透明度）、色（绿、紫罗兰、黄翡等）、裂与棉。", care: "避免磕碰和高温，常戴即可。", trap: "B 货（酸洗充胶）、C 货（染色）、B+C；务必看国检证书。", s: 3, g: "低-极高" },
+        { n: 12, c: "jade", ch: "玉", p: ["hetian"], name: "和田玉", meta: [["矿物", "透闪石玉（软玉）"]], what: "中国玉文化核心。「和田玉」在国家标准中是矿物名称，不限新疆产地，俄料、青海料、韩料都可叫和田玉。", look: "籽料>山流水>山料；油润度、细腻度、白度。", care: "常上手，避免化学品。", trap: "「和田玉」不等于新疆和田产；籽料滚料（机器滚出的假皮）、染皮。", s: 3, g: "中-极高" },
+        { n: 13, c: "jade", ch: "红", p: ["nanhong"], name: "南红玛瑙", meta: [["产地", "云南保山、四川凉山、甘肃迭部等"]], what: "红色系玛瑙，颜色有柿子红、锦红、玫瑰红等。", look: "颜色均匀、无裂、肉质细腻胶感好。", care: "几乎不用养，避免磕碰。", trap: "染色玛瑙、烧红冒充；「满色无裂」高价货需证书。", s: 4, g: "低-中" },
+        { n: 14, c: "jade", ch: "松", p: ["songshi"], name: "绿松石", meta: [["产地", "湖北十堰（竹山、郧阳）为优质产区"]], what: "古老的玉石，铁线（黑色纹）是特征之一。", look: "瓷度（硬度/致密度）高、颜色正蓝或蓝绿、铁线自然。", care: "怕油、怕汗、怕化学品，初戴可戴手套。", trap: "注胶、染色、压制松石（粉末压制）、塑料仿；瓷度低的「面松」多经过优化。", s: 3, g: "低-中" },
+        { n: 15, c: "jade", ch: "珀", p: ["mila"], name: "琥珀 / 蜜蜡", meta: [], what: "古代树脂石化而成的有机宝石，不透明的叫蜜蜡、透明的叫琥珀，主产波罗的海、缅甸（缅甸琥珀称缅珀）。", look: "天然原矿与压制、优化（加温、烤色）区分；比重轻，饱和盐水中可浮。", care: "硬度低，怕高温、酒精、香水，避免磕碰。", trap: "压制琥珀、树脂仿品、柯巴脂冒充；证书注明「优化/处理」要留意。", s: 3, g: "中" },
+        { n: 16, c: "jade", ch: "晶", p: ["shuijing"], name: "水晶", meta: [], what: "二氧化硅晶体，白水晶、紫水晶、黄水晶、发晶、粉晶等。", look: "净度、颜色、内含物（发晶看发丝）。", care: "几乎不用养。", trap: "玻璃、熔炼水晶冒充；黄水晶多为紫晶加热；「能量」「功效」说法无科学依据。", s: 5, g: "低" },
+        { n: 17, c: "bone", ch: "磲", p: ["cheqv"], name: "砗磲", meta: [], what: "大型海洋双壳贝类的壳，佛教七宝之一。", note: "活体及部分种类受保护，市场上「化石砗磲」与人工养殖有区别，购买需确认合法来源。", look: "白度、细腻度、纹路。", s: 3, g: "低-中" },
+        { n: 18, c: "bone", ch: "骨", p: ["gu"], name: "牦牛骨 / 驼骨", meta: [], what: "常见的骨雕材料，价格亲民。", look: "骨质细腻、雕工；表面的天然血丝与毛孔是骨制品特征。", care: "手盘会泛黄。", trap: "树脂、塑料仿。", s: 4, g: "低" },
+        { n: 19, c: "bone", ch: "角", p: ["jiao"], name: "鹿角 / 牛角", meta: [], what: "常做把件、梳子、挂件。", look: "质地与纹理。", s: 4, g: "低" },
+        { n: 20, c: "misc", ch: "壶", p: ["zisha"], name: "紫砂壶", meta: [["产地", "江苏宜兴"]], what: "用紫砂泥（紫泥、朱泥、段泥等）制成的茶壶，下五玩之一。", look: "泥料、做工（全手工/半手工/灌浆）、器型（石瓢、西施、仿古等）；出水顺畅、壶盖严丝合缝。", care: "一壶尽量只泡一种茶；用后清空晾干，勿用洗涤剂。", trap: "化工壶（添加色料）、灌浆壶冒充手工、假冒名家款与证书。", s: 3, g: "中-极高" },
+        { n: 21, c: "misc", ch: "盏", p: ["jianzhan"], name: "建盏", meta: [["产地", "福建建阳"]], what: "宋代名器，黑釉茶盏，釉面有兔毫、油滴、曜变等窑变。", look: "釉面纹理、器型、铁胎厚重、底足露胎。", care: "使用后清洗晾干即可，长期使用釉面会更温润。", trap: "化工釉、电窑批量品冒充柴烧/名家。", s: 4, g: "低-中" },
+        { n: 22, c: "misc", ch: "扇", p: ["shan"], name: "折扇", meta: [], what: "扇骨与扇面结合的雅玩，扇骨常用竹、紫檀、象牙（禁）等，下五玩之一。", look: "扇骨材质与雕刻（留青等）、扇面书画、开合手感。", s: 4, g: "低-高" },
+        { n: 23, c: "misc", ch: "砚", p: ["yan", "yinshi"], name: "文房四宝与印石", meta: [], what: "笔、墨、纸、砚；四大名砚为端砚、歙砚、洮砚、澄泥砚；印石有寿山（田黄）、青田、昌化（鸡血石）、巴林。", look: "砚看石质与发墨；印石看温润度与色。", trap: "田黄、鸡血石仿品极多，高价务必鉴定。", s: 3, g: "低-极高" },
+        { n: 24, c: "misc", ch: "石", p: ["shi"], name: "赏石", meta: [], what: "自然形成、供观赏的石头。四大名石：灵璧石、太湖石、英石、昆石；审美标准「瘦、皱、漏、透」。", look: "形态、质地、声音（灵璧石敲击有金属声）。", trap: "人工雕琢、酸洗冒充天然。", s: 3, g: "低-高" }
       ];
       var BANDS = { "低": ["低"], "低-中": ["低"], "中": ["中"], "中-高": ["中"], "高": ["高"], "低-高": ["低", "中", "高"], "低-极高": ["低", "中", "高"], "中-极高": ["中", "高"] };
-      var QS = [
-        { k: "play", t: "你想怎么玩？", o: [
-          { l: "握在手里转", why: "握在手里转 → 文玩核桃、手捻葫芦、把件", ids: [4, 6, 19] },
-          { l: "戴在手腕上", why: "戴在手腕上 → 菩提、小叶紫檀、沉香、南红、蜜蜡手串", ids: [1, 2, 3, 7, 9, 13, 15] },
-          { l: "摆在桌上看", why: "摆在桌上看 → 紫砂壶、建盏、赏石、文房器", ids: [20, 21, 24, 23] } ] },
-        { k: "budget", t: "预算多少？", o: [
-          { l: "几十到几百", why: "几十到几百元起步：星月菩提、金刚菩提、凤眼菩提、文玩核桃（普品）、橄榄核（机雕）、手捻葫芦", ids: [1, 2, 3, 4, 5, 6] },
-          { l: "几百到几千", why: "几百到几千元：小叶紫檀、南红、绿松石（原矿中低档）、蜜蜡、紫砂（工艺师作品）", ids: [7, 13, 14, 15, 20] },
-          { l: "上不封顶", why: "上不封顶：沉香、海南黄花梨、和田玉籽料、高档翡翠、名家紫砂", ids: [9, 8, 12, 11, 20] } ] },
-        { k: "care", t: "愿意花多少心思保养？", o: [
-          { l: "省心", why: "省心：玉石类（翡翠、和田玉、玛瑙）基本只需常戴、避免磕碰", ids: [11, 12, 13] },
-          { l: "愿意花耐心", why: "需要耐心：菩提、核桃、木质类，前期要防裂、防汗渍，盘出效果最明显", ids: [1, 2, 3, 4, 7, 8, 9, 10] } ] }
+      var TOP6 = [
+        [1, "价格亲民，盘玩变化最明显，看得见自己的成果"],
+        [3, "好盘、不易裂，颜色由浅黄转红润"],
+        [2, "纹路立体好看，男生入门首选之一"],
+        [6, "小巧便宜，谐音福禄，适合送人"],
+        [13, "不用养，颜色喜庆，戴着就好"],
+        [16, "门槛最低、种类多，但别信「能量功效」"]
+      ];
+      var PREM = [
+        { name: "奇楠沉香", p: "qinan", ch: "楠", f: "xiang", gate: "极高", top: "沉香中的顶级品类，油脂更软、可用指甲刻出油痕，常温下香气即明显，上手后香韵多变（头香、本香、尾香）。分绿奇、紫奇、黄奇、白奇、黑奇等。野生奇楠极稀少，市面多为人工种植「嫁接奇楠」，二者价格天差地别，需明确标注。" },
+        { name: "海南黄花梨老料", p: "huli", ch: "梨", f: "xiang", gate: "极高", top: "看「鬼脸」与行云流水纹、油性、密度和降香气。海南料与越南料同属降香黄檀，海南料价格显著更高；老家具拆料（老料）尤受追捧。" },
+        { name: "和田玉羊脂籽料", p: "hetian", ch: "玉", f: "yu", gate: "极高", top: "白度、油润度、细腻度俱佳，籽料带天然皮色与毛孔。真正达到「羊脂白」的极少；国标中和田玉不限产地，新疆籽料与俄料、青海料价差很大。" },
+        { name: "高档翡翠（玻璃种 / 高冰 / 帝王绿）", p: "feicui", ch: "翠", f: "yu", gate: "极高", top: "种好、水足、色正、无裂无纹。帝王绿指颜色浓、正、阳、匀的高档绿色。一定要 A 货证书，并在机构官网核验。" },
+        { name: "名家紫砂", p: "zisha", ch: "壶", f: "tao", gate: "极高", top: "国家级工艺美术大师作品、老壶（如清代、民国）及名家传器。看泥料、工艺、款识与流传有序的出处；仿冒名家款极多，证书本身也可能伪造。" },
+        { name: "田黄石", p: null, ch: "田", f: "wen", gate: "极高", top: "寿山石中的极品，「石帝」。产于寿山溪旁水田，有萝卜纹、红筋、石皮等特征。存世量稀少，仿品（掘性坑、黄蜡石、染色石）极多。" },
+        { name: "昌化鸡血石", p: "jixue", ch: "血", f: "wen", gate: "高", top: "以「血」（辰砂）的面积、颜色鲜艳度和「地」的质地论高下。「大红袍」为顶级。注意树脂仿制与贴皮。" },
+        { name: "老蜜蜡 / 天然无优化蜜蜡", p: "mila", ch: "蜡", f: "yu", gate: "高", top: "老蜜蜡指传世年代久、表面有自然风化纹的蜜蜡。看天然原矿、无加温烤色；证书注明「天然」而非「优化」。" },
+        { name: "宋代建盏与当代名家建盏", p: "jianzhan", ch: "盏", f: "tao", gate: "中-极高", top: "宋盏为文物级古器，出土物不可交易；当代以柴烧、名家手作为高端，看兔毫、油滴、曜变等窑变是否自然。" },
+        { name: "精品文玩核桃（六面精配）", p: null, ch: "核", f: "", gate: "高", top: "狮子头等名品中，六个面都高度一致的「精配」价格可数倍于普通配对；看品种、桩型、纹路、尺寸（以毫米计较）。" },
+        { name: "名家核雕", p: "ganlan", ch: "榄", f: "", gate: "高", top: "苏州舟山等地名家手工橄榄核雕，看构图、刀工、开脸（人物面部）和落款。" },
+        { name: "明清老器（铜炉、鼻烟壶、文房）", p: "biyan", ch: "器", f: "wen", gate: "极高", top: "宣德炉为铜炉经典款，但「宣德」款多为后仿；鼻烟壶以内画、珐琅彩、玉质为精。古玩类重断代与传承，务必请专业机构鉴定。" }
+      ];
+      var KNOW = [
+        ["真伪与断代", "高价物件一律走权威机构检测；古玩断代以专家与文献为据。"],
+        ["出处与传承", "拍卖图录、旧藏著录、来源清晰的物件更具收藏价值。"],
+        ["合规", "出土文物禁止私下交易；象牙、犀角、玳瑁、鹤顶红等禁止买卖。"],
+        ["理性看待「投资」", "文玩流动性差、估价主观，价格受炒作影响大，不宜当作理财。"],
+        ["保存", "香木防干燥暴晒；玉石防磕碰；紫砂专壶专用；有机宝石防高温与化学品。"]
       ];
       var TERMS = [
         ["包浆", "长期盘玩、氧化形成的表面光泽。"],
@@ -615,19 +824,49 @@
         ["打眼 / 吃药", "买到假货或买贵了。"],
         ["捡漏", "以低价买到好东西（实际极少发生）。"]
       ];
-
+      /* 引导 */
+      var OB_NOVICE = [
+        { q: "你最想怎么玩？", o: [
+          { l: "握在手里转", why: "握在手里转 → 文玩核桃、手捻葫芦、把件", ids: [4, 6, 19] },
+          { l: "戴在手腕上", why: "戴在手腕上 → 菩提、小叶紫檀、沉香、南红、蜜蜡手串", ids: [1, 2, 3, 7, 9, 13, 15] },
+          { l: "摆在桌上看", why: "摆在桌上看 → 紫砂壶、建盏、赏石、文房器", ids: [20, 21, 24, 23] } ] },
+        { q: "预算？", o: [
+          { l: "几十到几百", why: "几十到几百元起步：星月菩提、金刚菩提、凤眼菩提、文玩核桃（普品）、橄榄核（机雕）、手捻葫芦", ids: [1, 2, 3, 4, 5, 6] },
+          { l: "几百到几千", why: "几百到几千元：小叶紫檀、南红、绿松石（原矿中低档）、蜜蜡、紫砂（工艺师作品）", ids: [7, 13, 14, 15, 20] } ] }
+      ];
+      var OB_EXPERT = [
+        { q: "你主要关注哪类？", o: [
+          { l: "香木", f: "xiang" }, { l: "玉石珠宝", f: "yu" }, { l: "紫砂陶瓷", f: "tao" }, { l: "文房印石", f: "wen" }, { l: "全都看", f: "all" } ] },
+        { q: "你更看重？", o: [
+          { l: "收藏传承", k: 1 }, { l: "把玩品质", k: 4 }, { l: "投资保值的理性认知", k: 3 } ] }
+      ];
+      var MUST3 = ["先花小钱练眼：第一件控制在几百元内", "认准证书：玉石类在 NGTC 等机构官网核验编号", "远离话术：「捡漏」「源头工厂」「开光」都是营销"];
+    </script>
+    <script>
       (function () {
-        var doc = document;
+        var doc = document, body = doc.body, root = doc.documentElement;
+        var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
         function el(tag, cls, text) { var e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+        function $(id) { return doc.getElementById(id); }
         function catOf(k) { for (var i = 0; i < CATS.length; i++) if (CATS[i].k === k) return CATS[i]; }
         function byN(n) { for (var i = 0; i < E.length; i++) if (E[i].n === n) return E[i]; }
         function pad(n) { return (n < 10 ? "0" : "") + n; }
-        function stars(s, cls) {
-          var w = el("span", cls || "x-stars"); w.setAttribute("aria-label", "新手指数 " + s + " 星");
+        var CR = {}; CREDITS.forEach(function (c) { CR[c[0]] = c; });
+        function credit(k) { var c = CR[k]; return c ? "图：" + c[2] + " · " + c[3] : ""; }
+        function stars(s) {
+          var w = el("span", "x-stars"); w.setAttribute("aria-label", "新手指数 " + s + " 星");
           w.appendChild(doc.createTextNode("★★★★★".slice(0, s)));
           if (s < 5) w.appendChild(el("i", null, "☆☆☆☆☆".slice(0, 5 - s)));
           return w;
         }
+        function img(k) { var i = doc.querySelector('#bank img[data-k="' + k + '"]').cloneNode(true); i.removeAttribute("data-k"); return i; }
+        function ph(k, cls) { var f = el("figure", (cls || "x-ph") + (FIT[k] ? " x-ph--fit x-d__hero--fit x-ob__fit" : "")); f.appendChild(img(k)); return f; }
+        function emblem(ch, cls) {
+          var f = el("figure", (cls || "x-ph") + " x-ph--em"); var t = el("div", "x-em");
+          var c = el("span", null, ch); c.setAttribute("aria-hidden", "true"); t.appendChild(c);
+          t.appendChild(el("small", null, "实拍图征集中")); f.appendChild(t); return f;
+        }
+        function media(e, cls) { return e.p && e.p.length ? ph(e.p[0], cls) : emblem(e.ch, cls); }
         function warnBox() {
           var w = el("aside", "x-warn"); w.setAttribute("aria-label", "合规红线");
           var h = el("p", "x-warn__h"); h.appendChild(el("i", null, "禁")); h.appendChild(doc.createTextNode("合规红线")); w.appendChild(h);
@@ -635,35 +874,56 @@
           return w;
         }
 
-        /* categories */
-        var catList = doc.getElementById("cat-list");
-        CATS.forEach(function (c) {
-          var items = E.filter(function (e) { return e.c === c.k; });
-          var a = el("article", "x-cat x-reveal"); a.id = "cat-" + c.k;
-          var f = el("figure", "x-cat__img"); var im = doc.querySelector('#cat-imgs img[data-k="' + c.k + '"]');
-          f.appendChild(im); f.appendChild(el("span", "x-cap", "示意图 · AI 生成")); a.appendChild(f);
-          var b = el("div", "x-cat__body");
-          b.appendChild(el("p", "x-en", c.en));
-          var h = el("h3", null, c.name); var cnt = el("span", "x-cat__count"); cnt.appendChild(el("b", null, String(items.length))); cnt.appendChild(doc.createTextNode("件")); h.appendChild(cnt); b.appendChild(h);
-          b.appendChild(el("p", "x-cat__list", "收录：" + items.map(function (e) { return e.name; }).join("、")));
-          var btn = el("button", "x-btn x-btn--ink"); btn.type = "button";
-          btn.appendChild(doc.createTextNode("查看" + c.short)); btn.appendChild(el("span", "x-arrow", "→"));
-          btn.addEventListener("click", function () { state.cat = c.k; state.q = ""; qIn.value = ""; render(); toAtlas(); });
-          b.appendChild(btn);
-          a.appendChild(b); catList.appendChild(a);
-          if (c.k === "bone") { var w = warnBox(); w.classList.add("x-reveal"); catList.appendChild(w); }
+        /* ---------- 新手 TOP 6 ---------- */
+        var t6 = $("top6-list"), t6ids = TOP6.map(function (t) { return t[0]; });
+        TOP6.forEach(function (t, i) {
+          var e = byN(t[0]), b = el("button", "x-t6 x-reveal"); b.type = "button";
+          b.setAttribute("aria-label", "第 " + (i + 1) + " 名 " + e.name + "：" + t[1] + "。查看详情");
+          b.appendChild(media(e));
+          var bd = el("span", "x-t6__b"); var h = el("h3"); h.appendChild(el("span", null, pad(i + 1))); h.appendChild(doc.createTextNode(e.name)); bd.appendChild(h);
+          bd.appendChild(el("p", null, t[1])); bd.appendChild(stars(e.s));
+          b.appendChild(bd);
+          b.addEventListener("click", function () { openSheet(e.n, t6ids); });
+          t6.appendChild(b);
         });
 
-        /* filters + grid */
-        var state = { q: "", cat: "all", star: false, gate: null };
-        var filters = doc.getElementById("filters"), grid = doc.getElementById("grid"), count = doc.getElementById("count");
-        var qIn = doc.getElementById("q"), qClear = doc.getElementById("q-clear");
+        /* ---------- 资深 精品标准 ---------- */
+        var pl = $("prem-list");
+        PREM.forEach(function (p, i) {
+          var a = el("article", "x-prem x-reveal");
+          a.appendChild(p.p ? ph(p.p) : emblem(p.ch));
+          var b = el("div", "x-prem__b");
+          b.appendChild(el("p", "x-prem__no", "No." + pad(i + 1)));
+          b.appendChild(el("h3", null, p.name));
+          b.appendChild(el("p", null, p.top));
+          b.appendChild(el("span", "x-gate", "门槛 · " + p.gate));
+          if (p.p) b.appendChild(el("p", "x-credit", credit(p.p)));
+          a.appendChild(b); pl.appendChild(a);
+        });
+        var kl = $("know-list");
+        KNOW.forEach(function (k) { var li = el("li", "x-reveal"); li.appendChild(el("b", null, k[0])); li.appendChild(el("p", null, k[1])); kl.appendChild(li); });
+        $("redline-box").appendChild(warnBox());
+
+        /* ---------- 术语 ---------- */
+        var tl = $("term-list");
+        TERMS.forEach(function (t) { var d = el("div", "x-term x-reveal"); d.appendChild(el("dt", null, t[0])); d.appendChild(el("dd", null, t[1])); tl.appendChild(d); });
+
+        /* ---------- 图片来源 ---------- */
+        var cl = $("credits");
+        CREDITS.forEach(function (c) {
+          var li = el("li"); li.appendChild(doc.createTextNode(c[1] + "：" + c[2] + " · " + c[3] + " · "));
+          var a = el("a", null, "原图"); a.href = c[4]; a.target = "_blank"; a.rel = "noopener"; li.appendChild(a); cl.appendChild(li);
+        });
+
+        /* ---------- 图鉴 ---------- */
+        var state = { q: "", cat: "all", star: true, gate: null };
+        var filters = $("filters"), grid = $("grid"), count = $("count"), qIn = $("q"), qClear = $("q-clear"), boneWarn = $("bone-warn");
         var chipDefs = [{ g: "cat", v: "all", l: "全部" }].concat(CATS.map(function (c) { return { g: "cat", v: c.k, l: c.short }; }));
         chipDefs.push({ sep: 1 }, { g: "star", v: true, l: "新手指数 ★4 及以上" }, { sep: 1 }, { g: "gate", v: "低", l: "门槛 · 低" }, { g: "gate", v: "中", l: "门槛 · 中" }, { g: "gate", v: "高", l: "门槛 · 高" });
         var chipEls = [];
         chipDefs.forEach(function (d) {
           if (d.sep) { filters.appendChild(el("span", "x-sep")); return; }
-          var b = el("button", "x-chip x-chip--sm", d.l); b.type = "button"; b._d = d;
+          var b = el("button", "x-chip", d.l); b.type = "button"; b._d = d;
           b.addEventListener("click", function () {
             if (d.g === "cat") state.cat = d.v;
             else if (d.g === "star") state.star = !state.star;
@@ -685,17 +945,17 @@
         }
         var shown = [];
         function card(e) {
-          var b = el("button", "x-card"); b.type = "button";
-          b.setAttribute("aria-label", pad(e.n) + " " + e.name + "，查看详情");
-          var em = el("span", "x-card__em", e.ch); em.setAttribute("aria-hidden", "true"); b.appendChild(em);
-          var body = el("span", "x-card__body");
-          var top = el("span", "x-card__top"); top.appendChild(el("span", "x-card__no", "No." + pad(e.n))); top.appendChild(el("span", "x-card__cat", catOf(e.c).short)); body.appendChild(top);
-          body.appendChild(el("h4", null, e.name));
-          body.appendChild(el("span", "x-card__what", e.what));
-          var ft = el("span", "x-card__foot"); ft.appendChild(stars(e.s)); ft.appendChild(el("span", "x-tag", "门槛 " + (e.gk || e.g)));
-          if (e.s === 5) ft.appendChild(el("span", "x-tag x-tag--jade", "新手友好"));
+          var b = el("button", "x-pc"); b.type = "button";
+          b.setAttribute("aria-label", "No." + pad(e.n) + " " + e.name + "，查看详情");
+          b.appendChild(media(e));
+          var bd = el("span", "x-pc__body");
+          var top = el("span", "x-pc__top"); top.appendChild(el("span", "x-pc__no", "No." + pad(e.n))); top.appendChild(el("span", "x-pc__cat", catOf(e.c).short)); bd.appendChild(top);
+          bd.appendChild(el("h4", null, e.name));
+          bd.appendChild(el("span", "x-pc__what", e.what));
+          var ft = el("span", "x-pc__foot"); ft.appendChild(stars(e.s)); ft.appendChild(el("span", "x-tag", "门槛 " + (e.gk || e.g)));
+          if (e.s === 5) ft.appendChild(el("span", "x-tag x-tag--gold", "新手友好"));
           if (e.c === "bone") ft.appendChild(el("span", "x-tag x-tag--red", "合规须知"));
-          body.appendChild(ft); b.appendChild(body);
+          bd.appendChild(ft); b.appendChild(bd);
           b.addEventListener("click", function () { openSheet(e.n, shown.slice()); });
           return b;
         }
@@ -705,9 +965,10 @@
             b.setAttribute("aria-pressed", on ? "true" : "false");
           });
           qClear.hidden = !state.q;
+          boneWarn.innerHTML = "";
+          if (state.cat === "bone") { var w = warnBox(); w.style.marginTop = "20px"; boneWarn.appendChild(w); }
           shown = E.filter(match).map(function (e) { return e.n; });
-          grid.innerHTML = "";
-          count.innerHTML = "";
+          grid.innerHTML = ""; count.innerHTML = "";
           count.appendChild(doc.createTextNode("共")); count.appendChild(el("b", null, String(shown.length))); count.appendChild(doc.createTextNode("件 / 24"));
           if (!shown.length) {
             var em = el("div", "x-empty"); em.appendChild(el("b", null, "未找到相符的条目")); em.appendChild(el("p", null, "换个关键词，或放宽筛选条件。"));
@@ -719,90 +980,82 @@
         }
         qIn.addEventListener("input", function () { state.q = qIn.value.trim(); render(); });
         qClear.addEventListener("click", function () { qIn.value = ""; state.q = ""; render(); qIn.focus(); });
-        function toAtlas() { doc.getElementById("atlas").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
 
-        /* wizard */
-        var wiz = doc.getElementById("wiz"), out = doc.getElementById("wiz-out"), pick = {};
-        var nums = ["一", "二", "三"];
-        QS.forEach(function (q, qi) {
-          var box = el("div", "x-q x-reveal");
-          var t = el("div", "x-q__t"); t.appendChild(el("b", null, nums[qi])); t.appendChild(el("h3", null, q.t)); box.appendChild(t);
-          var chips = el("div", "x-chips"); chips.setAttribute("role", "group"); chips.setAttribute("aria-label", q.t);
-          q.o.forEach(function (o, oi) {
-            var b = el("button", "x-chip", o.l); b.type = "button"; b.setAttribute("aria-pressed", "false");
-            b.addEventListener("click", function () {
-              pick[q.k] = pick[q.k] === oi ? undefined : oi;
-              [].forEach.call(chips.children, function (c, ci) { c.setAttribute("aria-pressed", pick[q.k] === ci ? "true" : "false"); });
-              renderWiz();
-            });
-            chips.appendChild(b);
+        /* ---------- 模式 ---------- */
+        var mode = "novice", nav = $("nav"), footNav = $("foot-nav"), mNov = $("m-novice"), mExp = $("m-expert");
+        var navLinks = [], navTargets = [];
+        var NUMS = "壹贰叁肆伍陆柒捌玖拾";
+        function layout() {
+          var secs = [].filter.call(doc.querySelectorAll("#main .x-sec"), function (s) { return getComputedStyle(s).display !== "none"; });
+          nav.innerHTML = ""; footNav.innerHTML = "";
+          var t = el("a", null, "回到顶部"); t.href = "#top"; footNav.appendChild(t);
+          navLinks = []; navTargets = [];
+          secs.forEach(function (s, i) {
+            s.classList.toggle("x-sec--tint", i % 2 === 1);
+            var b = s.querySelector(".x-head__no b"); if (b) b.textContent = NUMS.charAt(i);
+            var a = el("a", null, s.getAttribute("data-label")); a.href = "#" + s.id;
+            nav.appendChild(a); navLinks.push(a); navTargets.push(s);
+            var f = a.cloneNode(true); footNav.appendChild(f);
           });
-          box.appendChild(chips); wiz.appendChild(box);
-        });
-        function renderWiz() {
-          out.innerHTML = "";
-          var chosen = QS.filter(function (q) { return pick[q.k] !== undefined; }).map(function (q) { return q.o[pick[q.k]]; });
-          if (!chosen.length) {
-            out.appendChild(el("p", "x-fine", "尚未选择。点选上方任意一项，这里会列出对应的推荐品类。"));
-            return;
-          }
-          var sets = chosen.map(function (o) { return o.ids; });
-          var inter = sets[0].filter(function (n) { return sets.every(function (s) { return s.indexOf(n) >= 0; }); });
-          var list = inter, fallback = false;
-          if (!list.length) {
-            fallback = true; list = [];
-            sets.forEach(function (s) { s.forEach(function (n) { if (list.indexOf(n) < 0) list.push(n); }); });
-          }
-          list = list.slice().sort(function (a, b) { return a - b; });
-          var h = el("h3", null, fallback ? "没有同时满足的品类，以下是各项推荐的合集" : "为你推荐 " + list.length + " 件");
-          var r = el("button", "x-reset", "重新选择"); r.type = "button";
-          r.addEventListener("click", function () { pick = {}; [].forEach.call(wiz.querySelectorAll(".x-chip"), function (c) { c.setAttribute("aria-pressed", "false"); }); renderWiz(); });
-          h.appendChild(r); out.appendChild(h);
-          var why = el("ul", "x-wiz__why"); chosen.forEach(function (o) { why.appendChild(el("li", null, o.why)); }); out.appendChild(why);
-          var minis = el("div", "x-minis");
-          list.forEach(function (n) {
-            var e = byN(n), b = el("button", "x-mini"); b.type = "button";
-            var ch = el("span", "x-mini__ch", e.ch); ch.setAttribute("aria-hidden", "true"); b.appendChild(ch);
-            var t = el("span", "x-mini__t"); t.appendChild(el("b", null, e.name)); t.appendChild(stars(e.s)); b.appendChild(t);
-            b.addEventListener("click", function () { openSheet(n, list.slice()); });
-            minis.appendChild(b);
-          });
-          out.appendChild(minis);
+          onScroll();
         }
+        function setMode(m) {
+          mode = m; body.setAttribute("data-mode", m);
+          mNov.setAttribute("aria-pressed", m === "novice" ? "true" : "false");
+          mExp.setAttribute("aria-pressed", m === "expert" ? "true" : "false");
+          state = { q: "", cat: "all", star: m === "novice", gate: null }; qIn.value = "";
+          render(); layout();
+          window.scrollTo(0, 0);
+        }
+        function pickMode(m) { if (ob.classList.contains("is-on")) closeOb(); setMode(m); }
+        mNov.addEventListener("click", function () { pickMode("novice"); });
+        mExp.addEventListener("click", function () { pickMode("expert"); });
+        $("re-ob").addEventListener("click", function () { openOb(); });
+        function onScroll() {
+          var cur = -1;
+          navTargets.forEach(function (t, i) { if (t.getBoundingClientRect().top <= 120) cur = i; });
+          navLinks.forEach(function (a, i) { a.classList.toggle("is-on", i === cur); });
+        }
+        addEventListener("scroll", onScroll, { passive: true });
 
-        /* terms */
-        var tl = doc.getElementById("term-list");
-        TERMS.forEach(function (t) { var d = el("div", "x-term x-reveal"); d.appendChild(el("dt", null, t[0])); d.appendChild(el("dd", null, t[1])); tl.appendChild(d); });
-
-        /* sheet */
-        var sheet = doc.getElementById("sheet"), box = sheet.querySelector(".x-sheet__box"), dBody = doc.getElementById("d-body"), dPos = doc.getElementById("d-pos");
-        var dPrev = doc.getElementById("d-prev"), dNext = doc.getElementById("d-next");
+        /* ---------- 详情 ---------- */
+        var sheet = $("sheet"), box = sheet.querySelector(".x-sheet__box"), dBody = $("d-body"), dPos = $("d-pos"), dPrev = $("d-prev"), dNext = $("d-next");
         var seq = [], idx = 0, lastFocus = null;
         function field(title, text, cls) { var f = el("section", "x-d__f" + (cls ? " " + cls : "")); f.appendChild(el("h3", null, title)); f.appendChild(el("p", null, text)); return f; }
         function fill() {
           var e = byN(seq[idx]), c = catOf(e.c);
           dBody.innerHTML = "";
           dPos.textContent = c.short + " · " + (idx + 1) + " / " + seq.length;
-          var hd = el("header", "x-d__head"); var em = el("div", "x-d__em", e.ch); em.setAttribute("aria-hidden", "true"); hd.appendChild(em);
-          var ht = el("div"); ht.appendChild(el("p", "x-card__no", "No." + pad(e.n) + " · " + c.name));
-          var h2 = el("h2", null, e.name); h2.id = "d-name"; ht.appendChild(h2);
-          var tg = el("p", "x-card__foot"); if (e.s === 5) tg.appendChild(el("span", "x-tag x-tag--jade", "新手友好")); tg.appendChild(el("span", "x-tag", c.en)); ht.appendChild(tg);
-          hd.appendChild(ht); dBody.appendChild(hd);
+          if (e.p.length > 1) {
+            var duo = el("div", "x-d__duo"); e.p.forEach(function (k) { duo.appendChild(ph(k, "x-d__hero")); }); dBody.appendChild(duo);
+          } else dBody.appendChild(media(e, "x-d__hero"));
+          var pd = el("div", "x-d__pad");
+          if (e.p.length) {
+            var cr = el("div");
+            e.p.forEach(function (k) { cr.appendChild(el("p", "x-credit", (CAP[k] ? CAP[k] + " · " : "") + credit(k))); });
+            pd.appendChild(cr);
+          }
+          var hd = el("header", "x-d__head");
+          hd.appendChild(el("p", "x-pc__no", "No." + pad(e.n) + " · " + c.name));
+          var h2 = el("h2", null, e.name); h2.id = "d-name"; hd.appendChild(h2);
+          var tg = el("p", "x-pc__foot"); if (e.s === 5) tg.appendChild(el("span", "x-tag x-tag--gold", "新手友好")); tg.appendChild(el("span", "x-tag", c.en)); hd.appendChild(tg);
+          pd.appendChild(hd);
           if (e.meta.length) {
             var dl = el("dl", "x-d__meta");
             e.meta.forEach(function (m) { var r = el("div"); r.appendChild(el("dt", null, m[0])); r.appendChild(el("dd", null, m[1])); dl.appendChild(r); });
-            dBody.appendChild(dl);
+            pd.appendChild(dl);
           }
-          dBody.appendChild(field("是什么", e.what));
-          if (e.note) dBody.appendChild(field("注意", e.note, "x-d__f--note"));
-          if (e.look) dBody.appendChild(field("看什么（品相）", e.look));
-          if (e.care) dBody.appendChild(field("怎么养", e.care));
-          if (e.trap) dBody.appendChild(field("常见坑", e.trap, "x-d__f--trap"));
+          pd.appendChild(field("是什么", e.what));
+          if (e.note) pd.appendChild(field("注意", e.note, "x-d__f--note"));
+          if (e.look) pd.appendChild(field("看什么（品相）", e.look));
+          if (e.care) pd.appendChild(field("怎么养", e.care));
+          if (e.trap) pd.appendChild(field("常见坑", e.trap, "x-d__f--trap"));
           var sc = el("div", "x-d__score");
           var a = el("div"); a.appendChild(el("small", null, "新手指数")); a.appendChild(stars(e.s)); sc.appendChild(a);
           var g = el("div"); g.appendChild(el("small", null, "入门门槛")); g.appendChild(el("b", null, e.g)); sc.appendChild(g);
-          dBody.appendChild(sc);
-          if (e.c === "bone") dBody.appendChild(warnBox());
+          pd.appendChild(sc);
+          if (e.c === "bone") pd.appendChild(warnBox());
+          dBody.appendChild(pd);
           var p = byN(seq[(idx - 1 + seq.length) % seq.length]), n = byN(seq[(idx + 1) % seq.length]);
           dPrev.querySelector("b").textContent = p.name; dNext.querySelector("b").textContent = n.name;
           dPrev.disabled = dNext.disabled = seq.length < 2;
@@ -810,18 +1063,18 @@
         }
         function openSheet(n, list) {
           seq = list && list.length ? list : E.map(function (e) { return e.n; });
-          idx = Math.max(0, seq.indexOf(n));
-          if (seq.indexOf(n) < 0) { seq = E.map(function (e) { return e.n; }); idx = n - 1; }
+          if (seq.indexOf(n) < 0) seq = E.map(function (e) { return e.n; });
+          idx = seq.indexOf(n);
           lastFocus = doc.activeElement;
           fill();
           sheet.classList.add("is-open"); sheet.setAttribute("aria-hidden", "false");
-          doc.documentElement.style.overflow = "hidden";
+          root.style.overflow = "hidden";
           requestAnimationFrame(function () { requestAnimationFrame(function () { sheet.classList.add("is-in"); }); });
           box.focus({ preventScroll: true });
         }
         function closeSheet() {
           sheet.classList.remove("is-in"); sheet.setAttribute("aria-hidden", "true");
-          doc.documentElement.style.overflow = "";
+          root.style.overflow = ob.classList.contains("is-on") ? "hidden" : "";
           setTimeout(function () { sheet.classList.remove("is-open"); }, 300);
           if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
         }
@@ -848,19 +1101,106 @@
           if (Math.abs(dx) > 70) step(dx < 0 ? 1 : -1);
         }, { passive: true });
 
-        render(); renderWiz();
-
-        /* nav highlight + reveal */
-        var navLinks = [].slice.call(doc.querySelectorAll(".x-nav a"));
-        var targets = navLinks.map(function (a) { return doc.querySelector(a.getAttribute("href")); });
-        function onScroll() {
-          var y = 120, cur = -1;
-          targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= y) cur = i; });
-          navLinks.forEach(function (a, i) { a.classList.toggle("is-on", i === cur); });
+        /* ---------- 引导 ---------- */
+        var ob = $("ob"), obIn = $("ob-in"), obBack = $("ob-back"), obStep = $("ob-step"), obProg = $("ob-prog"), obSkip = $("ob-skip");
+        var path = null, at = 1, a2 = null, a3 = null;
+        function openOb() { path = null; at = 1; a2 = a3 = null; ob.classList.add("is-on"); root.style.overflow = "hidden"; ob.scrollTop = 0; draw(); }
+        function closeOb() { ob.classList.remove("is-on"); root.style.overflow = ""; }
+        function go(n) {
+          var old = obIn.firstChild; at = n;
+          if (old && !reduce) { old.classList.remove("is-in"); old.classList.add("is-out"); setTimeout(draw, 260); } else draw();
         }
-        addEventListener("scroll", onScroll, { passive: true }); onScroll();
+        function browse() { closeOb(); setMode("novice"); state.star = false; render(); $("atlas").scrollIntoView(); }
+        function enter(m) { closeOb(); setMode(m); }
+        function optList(defs, onPick) {
+          var w = el("div", "x-ob__opts");
+          defs.forEach(function (o, i) { var b = el("button", "x-opt", o.l); b.type = "button"; b.addEventListener("click", function () { onPick(i); }); w.appendChild(b); });
+          return w;
+        }
+        function obCard(fig, name, sub, onClick) {
+          var c = el(onClick ? "button" : "div", "x-ob__card");
+          if (onClick) { c.type = "button"; c.style.cssText = "padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer"; c.addEventListener("click", onClick); }
+          c.appendChild(fig);
+          var p = el("p"); p.appendChild(el("b", null, name)); if (sub) p.appendChild(el("small", null, sub)); c.appendChild(p);
+          return c;
+        }
+        function obFig(k, ch) {
+          if (k) return ph(k, "x-ob__media");
+          var f = el("figure"); var d = el("div", "x-ob__emb", ch); d.setAttribute("aria-hidden", "true"); f.appendChild(d); return f;
+        }
+        function draw() {
+          obIn.innerHTML = "";
+          var pane = el("div", "x-ob__pane" + (reduce ? "" : " is-in"));
+          var bars = obProg.children;
+          for (var i = 0; i < 3; i++) bars[i].classList.toggle("is-on", i < Math.min(at, 3));
+          obStep.textContent = at <= 3 ? at + " / 3" : "3 / 3 · 结果";
+          obBack.hidden = at === 1;
+          obSkip.hidden = at > 3;
+          var h;
+          if (at === 1) {
+            pane.appendChild(el("p", "x-en", "文玩图鉴 · Wenwan Atlas"));
+            h = el("h1", "x-ob__q", "你是哪一类玩家？"); pane.appendChild(h);
+            var roles = el("div", "x-ob__roles");
+            [["novice", "初", "新手小白", "刚接触，想知道从哪开始、怎么不踩坑"], ["expert", "藏", "资深玩家", "玩过几年，想看高端品类、精品标准与收藏门道"]].forEach(function (r) {
+              var b = el("button", "x-role"); b.type = "button";
+              var em = el("em", null, r[1]); em.setAttribute("aria-hidden", "true"); em.style.fontFamily = "var(--x-serif)"; em.style.color = "#b8955a";
+              b.appendChild(em); b.appendChild(el("b", null, r[2])); b.appendChild(el("span", null, r[3]));
+              b.addEventListener("click", function () { path = r[0]; a2 = a3 = null; go(2); });
+              roles.appendChild(b);
+            });
+            pane.appendChild(roles);
+            var sk = el("button", "x-ob__skip", "先随便看看 →"); sk.type = "button"; sk.style.marginLeft = "0"; sk.style.justifySelf = "start";
+            sk.addEventListener("click", browse); pane.appendChild(sk);
+          } else if (at <= 3) {
+            var Q = (path === "novice" ? OB_NOVICE : OB_EXPERT)[at - 2];
+            pane.appendChild(el("p", "x-en", path === "novice" ? "新手线 · Beginner" : "资深线 · Collector"));
+            h = el("h2", "x-ob__q", Q.q); pane.appendChild(h);
+            pane.appendChild(optList(Q.o, function (i) { if (at === 2) a2 = i; else a3 = i; go(at + 1); }));
+          } else if (path === "novice") {
+            var A = OB_NOVICE[0].o[a2], B = OB_NOVICE[1].o[a3];
+            var inter = A.ids.filter(function (n) { return B.ids.indexOf(n) >= 0; });
+            var rest = A.ids.filter(function (n) { return inter.indexOf(n) < 0; }).sort(function (x, y) { return byN(y).s - byN(x).s; });
+            var pick = inter.concat(rest).slice(0, 3);
+            var res = el("div", "x-ob__res");
+            res.appendChild(el("p", "x-en", "新手线 · 结果"));
+            h = el("h2", "x-ob__q", "为你推荐的 3 件入门款"); res.appendChild(h);
+            var why = el("ul", "x-ob__tips"); why.appendChild(el("li", null, A.why)); why.appendChild(el("li", null, B.why)); res.appendChild(why);
+            var cards = el("div", "x-ob__cards");
+            pick.forEach(function (n) {
+              var e = byN(n);
+              cards.appendChild(obCard(obFig(e.p[0], e.ch), e.name, (e.p.length ? "" : "实拍图征集中 · ") + "门槛 " + (e.gk || e.g), function () { openSheet(n, pick); }));
+            });
+            res.appendChild(cards);
+            res.appendChild(el("h3", "x-ob__sub", "新手必读三件事"));
+            var tips = el("ul", "x-ob__tips"); MUST3.forEach(function (t) { tips.appendChild(el("li", null, t)); }); res.appendChild(tips);
+            var go1 = el("button", "x-btn x-btn--gold", "进入新手版 →"); go1.type = "button"; go1.addEventListener("click", function () { enter("novice"); }); res.appendChild(go1);
+            pane.appendChild(res);
+          } else {
+            var f = OB_EXPERT[0].o[a2].f, kn = KNOW[OB_EXPERT[1].o[a3].k];
+            var items = f === "all" ? PREM : PREM.filter(function (p) { return p.f === f; });
+            var res2 = el("div", "x-ob__res");
+            res2.appendChild(el("p", "x-en", "资深线 · 结果"));
+            h = el("h2", "x-ob__q", "为你筛出的精品条目"); res2.appendChild(h);
+            res2.appendChild(el("p", "x-ob__sub", OB_EXPERT[0].o[a2].l + " · " + items.length + " 件。" + kn[0] + "：" + kn[1]));
+            var cards2 = el("div", "x-ob__cards");
+            items.forEach(function (p) { cards2.appendChild(obCard(obFig(p.p, p.ch), p.name, (p.p ? "" : "实拍图征集中 · ") + "门槛 " + p.gate)); });
+            res2.appendChild(cards2);
+            var go2 = el("button", "x-btn x-btn--gold", "进入资深版 →"); go2.type = "button"; go2.addEventListener("click", function () { enter("expert"); }); res2.appendChild(go2);
+            pane.appendChild(res2);
+          }
+          obIn.appendChild(pane);
+          ob.scrollTop = 0;
+          if (h) { h.tabIndex = -1; h.style.outline = "none"; h.focus({ preventScroll: true }); }
+        }
+        obBack.addEventListener("click", function () { if (at > 1) go(at - 1); });
+        obSkip.addEventListener("click", function () { if (path && at > 1) enter(path); else browse(); });
+
+        /* ---------- 启动 ---------- */
+        setMode("novice");
+        openOb();
+
         var rv = [].slice.call(doc.querySelectorAll(".x-reveal"));
-        if ("IntersectionObserver" in window) {
+        if ("IntersectionObserver" in window && !reduce) {
           var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
           rv.forEach(function (r) { io.observe(r); });
         } else rv.forEach(function (r) { r.classList.add("is-in"); });
