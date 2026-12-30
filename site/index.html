@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>文玩图鉴 · WENWAN ATLAS</title>
+    <meta name="description" content="识其材，知其养，避其坑。一本给所有人的文玩入门与查阅手册——不卖货，只讲清楚。" />
+    <link rel="stylesheet" href="hark.css" />
+    <style>
+      :root {
+        --x-paper: #f5f1e8;
+        --x-paper-2: #ece6d8;
+        --x-paper-3: #e4dccb;
+        --x-ink: #1e1c1a;
+        --x-grey: #6a635a;
+        --x-grey-2: #8d857a;
+        --x-line: rgba(30, 28, 26, 0.14);
+        --x-line-2: rgba(30, 28, 26, 0.28);
+        --x-red: #a63a2b;
+        --x-red-soft: #efe4db;
+        --x-jade: #3f6b5a;
+        --x-jade-soft: #e3e4da;
+        --x-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+        --x-sans: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", -apple-system, sans-serif;
+        --x-g: clamp(20px, 5vw, 56px);
+        --x-max: 1200px;
+        --x-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+        color-scheme: light;
+      }
+      body {
+        background: var(--x-paper);
+        color: var(--x-ink);
+        font: 400 15px/1.8 var(--x-sans);
+        letter-spacing: 0.02em;
+      }
+      ::selection { background: var(--x-red); color: var(--x-paper); }
+      :focus-visible { outline: 2px solid var(--x-red); outline-offset: 3px; border-radius: 2px; }
+      .x-page { min-height: 100vh; }
+      .x-wrap { max-width: var(--x-max); margin: 0 auto; padding-inline: var(--x-g); }
+      .x-en {
+        font: 500 12px/1.4 var(--x-sans);
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--x-grey);
+      }
+
+      /* seal */
+      .x-seal {
+        display: inline-grid;
+        grid-template-columns: 1fr 1fr;
+        place-items: center;
+        width: 34px; height: 34px;
+        background: var(--x-red);
+        color: var(--x-paper);
+        font: 700 13px/1 var(--x-serif);
+        border-radius: 3px;
+        box-shadow: inset 0 0 0 2px var(--x-red), inset 0 0 0 3px rgba(245, 241, 232, 0.55);
+        padding: 4px;
+        writing-mode: vertical-rl;
+        flex: none;
+      }
+      .x-seal span { display: block; }
+
+      /* top bar */
+      .x-bar {
+        position: sticky; top: 0; z-index: 40;
+        background: rgba(245, 241, 232, 0.9);
+        -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--x-line);
+      }
+      .x-bar__in { display: flex; align-items: center; gap: 18px; height: 60px; }
+      .x-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; min-height: 44px; min-width: 44px; justify-content: center; }
+      .x-logo b { font: 600 16px/1 var(--x-serif); letter-spacing: 0.14em; }
+      .x-nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+      .x-nav::-webkit-scrollbar { display: none; }
+      .x-nav a {
+        display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px;
+        text-decoration: none; font: 400 14px/1 var(--x-serif); color: var(--x-grey);
+        letter-spacing: 0.12em; white-space: nowrap; position: relative;
+      }
+      .x-nav a:hover, .x-nav a.is-on { color: var(--x-ink); }
+      .x-nav a.is-on::after {
+        content: ""; position: absolute; left: 50%; bottom: 8px; width: 4px; height: 4px;
+        margin-left: -4px; background: var(--x-red); border-radius: 50%;
+      }
+      @media (max-width: 560px) {
+        .x-logo b { display: none; }
+        .x-nav a { padding: 0 8px; font-size: 14px; }
+      }
+
+      /* hero */
+      .x-hero { position: relative; min-height: min(92svh, 860px); display: flex; align-items: flex-end; overflow: hidden; background: #191715; color: var(--x-paper); }
+      .x-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+      .x-hero::before {
+        content: ""; position: absolute; inset: 0; z-index: 1;
+        background:
+          linear-gradient(to top, rgba(18, 16, 14, 0.92) 0%, rgba(18, 16, 14, 0.55) 45%, rgba(18, 16, 14, 0.1) 80%),
+          linear-gradient(to right, rgba(18, 16, 14, 0.55), rgba(18, 16, 14, 0) 60%);
+      }
+      .x-hero__copy { position: relative; z-index: 2; width: 100%; padding-block: 120px clamp(48px, 9vh, 96px); }
+      .x-hero__no { font: 400 13px/1 var(--x-serif); letter-spacing: 0.4em; color: rgba(245, 241, 232, 0.7); display: flex; align-items: center; gap: 12px; }
+      .x-hero__no::after { content: ""; width: 48px; height: 1px; background: rgba(245, 241, 232, 0.4); }
+      .x-hero h1 { font: 600 clamp(56px, 15vw, 132px)/1.05 var(--x-serif); letter-spacing: 0.08em; margin: 22px 0 10px; }
+      .x-hero .x-en { color: rgba(245, 241, 232, 0.75); font-size: 12px; letter-spacing: 0.5em; }
+      .x-hero__tag { font: 400 clamp(20px, 4.6vw, 28px)/1.6 var(--x-serif); letter-spacing: 0.2em; margin-top: 30px; }
+      .x-hero__sub { max-width: 30em; color: rgba(245, 241, 232, 0.78); margin-top: 10px; font-size: 15px; }
+      .x-hero__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+      .x-cap {
+        position: absolute; z-index: 3; right: 12px; bottom: 10px;
+        font: 400 12px/1 var(--x-sans); letter-spacing: 0.08em;
+        color: rgba(245, 241, 232, 0.8); background: rgba(18, 16, 14, 0.45);
+        padding: 5px 8px; border-radius: 2px; pointer-events: none;
+      }
+
+      .x-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        min-height: 48px; padding: 0 24px; border-radius: 2px;
+        font: 500 15px/1 var(--x-sans); letter-spacing: 0.12em; text-decoration: none;
+        border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer;
+        transition: background 0.25s var(--x-ease), color 0.25s var(--x-ease), border-color 0.25s;
+      }
+      .x-btn--red { background: var(--x-red); border-color: var(--x-red); color: var(--x-paper); }
+      .x-btn--red:hover { background: #8e3124; border-color: #8e3124; }
+      .x-btn--ghost { color: var(--x-paper); border-color: rgba(245, 241, 232, 0.6); }
+      .x-btn--ghost:hover { background: var(--x-paper); color: var(--x-ink); }
+      .x-btn--ink:hover { background: var(--x-ink); color: var(--x-paper); }
+      .x-btn .x-arrow { font-family: var(--x-sans); }
+
+      /* sections */
+      .x-sec { padding-block: clamp(72px, 12vw, 140px); scroll-margin-top: 60px; border-top: 1px solid var(--x-line); }
+      .x-sec--tint { background: var(--x-paper-2); }
+      .x-head { display: grid; gap: 14px; margin-bottom: clamp(40px, 7vw, 72px); max-width: 760px; }
+      .x-head__no { display: flex; align-items: center; gap: 14px; }
+      .x-head__no b { font: 600 22px/1 var(--x-serif); color: var(--x-red); }
+      .x-head__no::after { content: ""; flex: 0 0 40px; height: 1px; background: var(--x-line-2); order: 1; }
+      .x-head__no .x-en { order: 2; }
+      .x-head h2 { font: 600 clamp(32px, 7.4vw, 56px)/1.25 var(--x-serif); letter-spacing: 0.06em; }
+      .x-head p.x-lead { color: var(--x-grey); max-width: 34em; }
+      .x-fine { font-size: 12px; line-height: 1.8; color: var(--x-grey); }
+
+      /* know */
+      .x-cols { display: grid; gap: 0; grid-template-columns: 1fr; counter-reset: k; }
+      .x-col { padding: 32px 0; border-top: 1px solid var(--x-line-2); }
+      .x-col__n { font: 400 13px/1 var(--x-serif); color: var(--x-red); letter-spacing: 0.3em; }
+      .x-col h3 { font: 600 24px/1.4 var(--x-serif); letter-spacing: 0.08em; margin: 18px 0 14px; }
+      .x-col p { color: #3a3631; }
+      @media (min-width: 860px) {
+        .x-cols { grid-template-columns: repeat(3, 1fr); gap: 48px; }
+      }
+
+      /* wizard */
+      .x-wiz { display: grid; gap: 0; }
+      .x-q { padding: 26px 0; border-top: 1px solid var(--x-line); display: grid; gap: 16px; }
+      .x-q__t { display: flex; align-items: baseline; gap: 14px; }
+      .x-q__t b { font: 400 14px/1 var(--x-serif); color: var(--x-red); }
+      .x-q__t h3 { font: 600 20px/1.4 var(--x-serif); letter-spacing: 0.08em; }
+      .x-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+      .x-chip {
+        min-height: 44px; padding: 0 18px; border-radius: 999px;
+        border: 1px solid var(--x-line-2); background: transparent; color: var(--x-ink);
+        font: 400 14px/1 var(--x-sans); letter-spacing: 0.06em; cursor: pointer;
+        transition: background 0.2s, color 0.2s, border-color 0.2s;
+      }
+      .x-chip:hover { border-color: var(--x-ink); }
+      .x-chip[aria-pressed="true"] { background: var(--x-red); border-color: var(--x-red); color: var(--x-paper); }
+      .x-chip--sm { min-height: 44px; padding: 0 14px; font-size: 13px; }
+      .x-wiz__out { margin-top: 18px; padding: 28px clamp(20px, 4vw, 40px); background: var(--x-paper); border: 1px solid var(--x-line); }
+      .x-wiz__out h3 { font: 600 18px/1.5 var(--x-serif); letter-spacing: 0.08em; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .x-wiz__why { margin: 12px 0 20px; display: grid; gap: 6px; font-size: 13px; color: var(--x-grey); }
+      .x-wiz__why li { list-style: none; padding-left: 14px; position: relative; }
+      .x-wiz__why li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 5px; height: 1px; background: var(--x-red); }
+      .x-wiz__why { padding: 0; }
+      .x-minis { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+      .x-mini {
+        display: flex; align-items: center; gap: 12px; padding: 12px; min-height: 64px;
+        background: var(--x-paper-2); border: 1px solid transparent; border-radius: 2px;
+        text-align: left; cursor: pointer; color: var(--x-ink); font: inherit;
+        transition: border-color 0.2s, background 0.2s;
+      }
+      .x-mini:hover { border-color: var(--x-line-2); background: var(--x-paper-3); }
+      .x-mini__ch { font: 600 28px/1 var(--x-serif); color: var(--x-ink); width: 36px; text-align: center; flex: none; }
+      .x-mini__t { display: grid; gap: 2px; }
+      .x-mini__t b { font: 600 14px/1.35 var(--x-serif); letter-spacing: 0.04em; }
+      .x-mini__t small { font-size: 12px; color: var(--x-grey); }
+      .x-reset { background: none; border: 0; color: var(--x-grey); font: 400 13px var(--x-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; padding: 0 4px; margin-left: auto; }
+
+      /* categories */
+      .x-cats { display: grid; gap: clamp(48px, 8vw, 72px); }
+      .x-cat { display: grid; gap: 22px; scroll-margin-top: 70px; }
+      .x-cat__img { position: relative; margin: 0; overflow: hidden; background: var(--x-paper-3); aspect-ratio: 3 / 2; }
+      .x-cat__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--x-ease); }
+      .x-cat:hover .x-cat__img img { transform: scale(1.025); }
+      .x-cat__body { display: grid; gap: 12px; align-content: start; }
+      .x-cat__body h3 { font: 600 clamp(26px, 5.6vw, 36px)/1.3 var(--x-serif); letter-spacing: 0.08em; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+      .x-cat__count { font: 400 13px/1 var(--x-sans); color: var(--x-grey); letter-spacing: 0.1em; }
+      .x-cat__count b { font: 600 22px/1 var(--x-serif); color: var(--x-red); margin-right: 2px; }
+      .x-cat__list { color: #3a3631; }
+      .x-cat__body .x-btn { justify-self: start; margin-top: 8px; }
+      @media (min-width: 860px) {
+        .x-cat { grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; }
+        .x-cat:nth-child(even) .x-cat__img { order: 2; }
+      }
+
+      .x-warn {
+        border: 1.5px solid var(--x-red); background: var(--x-red-soft);
+        padding: 22px clamp(18px, 4vw, 32px); display: grid; gap: 10px; position: relative;
+      }
+      .x-warn__h { display: flex; align-items: center; gap: 10px; color: var(--x-red); font: 600 16px/1.4 var(--x-serif); letter-spacing: 0.14em; }
+      .x-warn__h i { font-style: normal; display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid var(--x-red); border-radius: 2px; font: 700 12px/1 var(--x-serif); }
+      .x-warn p { color: #3a2a26; font-size: 14px; }
+      .x-warn strong { color: var(--x-red); font-weight: 600; }
+
+      /* atlas */
+      .x-atlas { margin-top: clamp(72px, 12vw, 120px); scroll-margin-top: 60px; }
+      .x-atlas__h { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 18px; border-bottom: 1px solid var(--x-ink); }
+      .x-atlas__h h3 { font: 600 clamp(28px, 6vw, 40px)/1.2 var(--x-serif); letter-spacing: 0.1em; }
+      .x-tools { position: sticky; top: 60px; z-index: 20; background: var(--x-paper); padding: 16px 0 14px; display: grid; gap: 12px; border-bottom: 1px solid var(--x-line); }
+      .x-search { position: relative; }
+      .x-search input {
+        width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 44px 0 16px;
+        background: var(--x-paper-2); border: 1px solid transparent; border-radius: 2px;
+        font: 400 16px var(--x-sans); color: var(--x-ink); letter-spacing: 0.04em;
+        -webkit-appearance: none; appearance: none;
+      }
+      .x-search input::placeholder { color: var(--x-grey-2); }
+      .x-search input:focus { outline: none; border-color: var(--x-ink); background: var(--x-paper); }
+      .x-search button { position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; border: 0; background: none; color: var(--x-grey); font-size: 18px; cursor: pointer; }
+      .x-filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; align-items: center; }
+      .x-filters::-webkit-scrollbar { display: none; }
+      .x-filters .x-chip { flex: none; }
+      .x-sep { flex: none; width: 1px; height: 22px; background: var(--x-line-2); margin: 0 4px; }
+      .x-count { font: 400 13px/1 var(--x-sans); color: var(--x-grey); letter-spacing: 0.1em; }
+      .x-count b { font: 600 20px/1 var(--x-serif); color: var(--x-red); margin: 0 3px; }
+      @media (min-width: 860px) { .x-filters { flex-wrap: wrap; overflow: visible; } }
+
+      .x-grid { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 8px; }
+      .x-card {
+        display: grid; grid-template-columns: 88px 1fr; gap: 18px; align-items: start;
+        padding: 22px 0; border-bottom: 1px solid var(--x-line);
+        background: none; border-left: 0; border-right: 0; border-top: 0;
+        text-align: left; color: var(--x-ink); font: inherit; cursor: pointer; width: 100%;
+        transition: background 0.25s;
+      }
+      .x-card__em {
+        position: relative; aspect-ratio: 1; display: grid; place-items: center;
+        background: var(--x-paper-2); font: 600 46px/1 var(--x-serif); color: var(--x-ink);
+        transition: background 0.3s, color 0.3s;
+      }
+      .x-card__no { font: 400 12px/1 var(--x-serif); color: var(--x-red); letter-spacing: 0.16em; }
+      .x-card__body { display: grid; gap: 6px; min-width: 0; }
+      .x-card__top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+      .x-card__cat { font-size: 12px; color: var(--x-grey); letter-spacing: 0.12em; }
+      .x-card h4 { font: 600 19px/1.35 var(--x-serif); letter-spacing: 0.06em; margin: 0; }
+      .x-card__what { font-size: 13px; line-height: 1.7; color: #4a453f; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .x-card__foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+      .x-card:hover .x-card__em { background: var(--x-ink); color: var(--x-paper); }
+      .x-stars { font-size: 12px; letter-spacing: 0.12em; color: var(--x-ink); white-space: nowrap; }
+      .x-stars i { font-style: normal; color: var(--x-grey); }
+      .x-tag { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; font-size: 12px; line-height: 1; border: 1px solid var(--x-line-2); border-radius: 2px; color: var(--x-grey); letter-spacing: 0.06em; white-space: nowrap; }
+      .x-tag--jade { border-color: transparent; background: var(--x-jade-soft); color: var(--x-jade); }
+      .x-tag--red { border-color: var(--x-red); color: var(--x-red); }
+      @media (min-width: 640px) {
+        .x-grid { grid-template-columns: repeat(2, 1fr); gap: 0 32px; }
+      }
+      @media (min-width: 1000px) {
+        .x-grid { grid-template-columns: repeat(4, 1fr); gap: 40px 28px; margin-top: 32px; }
+        .x-card { grid-template-columns: 1fr; padding: 0 0 22px; gap: 16px; }
+        .x-card__em { font-size: 88px; aspect-ratio: 4 / 5; }
+      }
+      .x-empty { padding: 56px 0; text-align: center; color: var(--x-grey); display: grid; gap: 14px; justify-items: center; }
+      .x-empty b { font: 600 20px/1.4 var(--x-serif); color: var(--x-ink); letter-spacing: 0.1em; }
+
+      /* ten */
+      .x-ten { display: grid; gap: 40px; }
+      .x-ten__row { display: grid; gap: 18px; }
+      .x-ten__h { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+      .x-ten__h h3 { font: 600 24px/1.3 var(--x-serif); letter-spacing: 0.16em; }
+      .x-ten__h p { color: var(--x-grey); font-size: 14px; }
+      .x-ten__items { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--x-ink); border-left: 1px solid var(--x-line); }
+      .x-ten__items li { list-style: none; border-right: 1px solid var(--x-line); border-bottom: 1px solid var(--x-line); display: grid; justify-items: center; align-content: center; gap: 10px; padding: 22px 4px; min-height: 120px; text-align: center; }
+      .x-ten__items b { font: 600 clamp(20px, 5vw, 30px)/1.2 var(--x-serif); writing-mode: vertical-rl; letter-spacing: 0.2em; }
+      .x-ten__items span { font: 400 12px/1 var(--x-serif); color: var(--x-red); }
+      .x-ten__items { padding: 0; margin: 0; }
+      @media (min-width: 860px) { .x-ten__items li { min-height: 200px; } }
+
+      /* terms */
+      .x-terms { display: grid; grid-template-columns: 1fr; gap: 0 56px; margin: 0; }
+      .x-term { display: grid; grid-template-columns: 7.5em 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--x-line); }
+      .x-term dt { font: 600 16px/1.6 var(--x-serif); letter-spacing: 0.06em; }
+      .x-term dd { margin: 0; color: #3a3631; font-size: 14px; }
+      @media (min-width: 860px) { .x-terms { grid-template-columns: 1fr 1fr; } }
+
+      /* pitfalls */
+      .x-pits { list-style: none; padding: 0; margin: 0; display: grid; }
+      .x-pits li { display: grid; grid-template-columns: clamp(56px, 14vw, 120px) 1fr; gap: 16px; align-items: start; padding: 26px 0; border-top: 1px solid var(--x-line-2); }
+      .x-pits li:last-child { border-bottom: 1px solid var(--x-line-2); }
+      .x-pits b { font: 400 clamp(52px, 12vw, 96px)/0.9 var(--x-serif); color: var(--x-red); }
+      .x-pits p { font: 400 clamp(17px, 3.6vw, 22px)/1.7 var(--x-serif); letter-spacing: 0.04em; padding-top: 4px; }
+
+      /* footer */
+      .x-foot { background: var(--x-ink); color: rgba(245, 241, 232, 0.82); padding-block: 72px 48px; }
+      .x-foot__in { display: grid; gap: 28px; }
+      .x-foot__brand { display: flex; align-items: center; gap: 14px; }
+      .x-foot__brand b { font: 600 20px/1 var(--x-serif); letter-spacing: 0.16em; color: var(--x-paper); }
+      .x-foot h2 { font: 600 16px/1 var(--x-serif); letter-spacing: 0.2em; color: var(--x-paper); margin-bottom: 12px; }
+      .x-foot ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13px; max-width: 40em; }
+      .x-foot .x-en { color: rgba(245, 241, 232, 0.6); }
+      .x-foot__links { display: flex; flex-wrap: wrap; gap: 4px 18px; border-top: 1px solid rgba(245, 241, 232, 0.15); padding-top: 20px; }
+      .x-foot__links a { color: rgba(245, 241, 232, 0.75); text-decoration: none; font-size: 13px; min-height: 44px; min-width: 44px; justify-content: center; display: inline-flex; align-items: center; letter-spacing: 0.1em; }
+      .x-foot__links a:hover { color: var(--x-paper); }
+
+      /* sheet */
+      .x-sheet { position: fixed; inset: 0; z-index: 100; display: none; }
+      .x-sheet.is-open { display: block; }
+      .x-sheet__veil { position: absolute; inset: 0; background: rgba(20, 18, 16, 0.55); opacity: 0; transition: opacity 0.3s; }
+      .x-sheet.is-in .x-sheet__veil { opacity: 1; }
+      .x-sheet__box {
+        position: absolute; inset: 0; background: var(--x-paper); overflow-y: auto; overscroll-behavior: contain;
+        transform: translateY(24px); opacity: 0; transition: transform 0.35s var(--x-ease), opacity 0.3s;
+        display: flex; flex-direction: column;
+      }
+      .x-sheet.is-in .x-sheet__box { transform: none; opacity: 1; }
+      @media (min-width: 760px) {
+        .x-sheet__box { inset: auto; left: 50%; top: 50%; width: min(760px, 92vw); max-height: 88vh; transform: translate(-50%, -46%); box-shadow: 0 30px 80px rgba(20, 18, 16, 0.35); }
+        .x-sheet.is-in .x-sheet__box { transform: translate(-50%, -50%); }
+      }
+      .x-sheet__bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 8px 8px 20px; background: rgba(245, 241, 232, 0.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--x-line); }
+      .x-icon { width: 44px; height: 44px; display: inline-grid; place-items: center; border: 0; background: none; color: var(--x-ink); font: 400 22px/1 var(--x-sans); cursor: pointer; border-radius: 2px; }
+      .x-icon:hover { background: var(--x-paper-2); }
+      .x-sheet__in { padding: 28px clamp(20px, 5vw, 48px) 32px; display: grid; gap: 28px; flex: 1; }
+      .x-d__head { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
+      .x-d__em { width: 96px; height: 120px; display: grid; place-items: center; background: var(--x-ink); color: var(--x-paper); font: 600 60px/1 var(--x-serif); }
+      .x-d__head h2 { font: 600 clamp(28px, 7vw, 40px)/1.25 var(--x-serif); letter-spacing: 0.06em; margin: 8px 0 6px; }
+      .x-d__meta { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--x-ink); }
+      .x-d__meta div { display: grid; grid-template-columns: 4.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--x-line); font-size: 14px; }
+      .x-d__meta dt { color: var(--x-grey); letter-spacing: 0.1em; }
+      .x-d__meta dd { margin: 0; }
+      .x-d__f { display: grid; gap: 8px; }
+      .x-d__f h3 { font: 600 16px/1.4 var(--x-serif); letter-spacing: 0.14em; display: flex; align-items: center; gap: 10px; }
+      .x-d__f h3::before { content: ""; width: 6px; height: 6px; background: var(--x-red); }
+      .x-d__f p { color: #2e2a26; }
+      .x-d__f--trap { padding: 18px 20px; background: var(--x-paper-2); }
+      .x-d__f--note p { color: var(--x-red); }
+      .x-d__score { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--x-line-2); border-bottom: 1px solid var(--x-line-2); }
+      .x-d__score div { padding: 16px 0; display: grid; gap: 6px; }
+      .x-d__score div + div { border-left: 1px solid var(--x-line); padding-left: 20px; }
+      .x-d__score small { font-size: 12px; color: var(--x-grey); letter-spacing: 0.14em; }
+      .x-d__score b { font: 600 18px/1.4 var(--x-serif); }
+      .x-d__score .x-stars { font-size: 16px; }
+      .x-sheet__nav { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--x-line); position: sticky; bottom: 0; background: var(--x-paper); }
+      .x-sheet__nav button { min-height: 60px; border: 0; background: none; font: inherit; color: var(--x-ink); cursor: pointer; display: grid; gap: 2px; padding: 10px 20px; text-align: left; }
+      .x-sheet__nav button + button { text-align: right; border-left: 1px solid var(--x-line); }
+      .x-sheet__nav button:hover { background: var(--x-paper-2); }
+      .x-sheet__nav small { font-size: 12px; color: var(--x-grey); letter-spacing: 0.12em; }
+      .x-sheet__nav b { font: 600 15px/1.4 var(--x-serif); }
+
+      .x-reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.9s var(--x-ease), transform 0.9s var(--x-ease); }
+      .x-reveal.is-in { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .x-reveal { opacity: 1; transform: none; transition: none; }
+        .x-sheet__box, .x-sheet__veil, .x-cat__img img { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="x-page" id="top">
+      <header class="x-bar">
+        <div class="x-wrap x-bar__in">
+          <a class="x-logo" href="#top" aria-label="文玩图鉴 回到顶部"><span class="x-seal" aria-hidden="true"><span>图</span><span>鉴</span></span><b>文玩图鉴</b></a>
+          <nav class="x-nav" aria-label="章节">
+            <a href="#know">认识</a><a href="#guide">向导</a><a href="#atlas">图鉴</a><a href="#ten">十玩</a><a href="#terms">术语</a><a href="#pits">避坑</a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <!-- 壹 hero -->
+        <section class="x-hero" aria-label="文玩图鉴">
+          <img src="hero.jpg" alt="书房案头静物：文玩核桃、手串、玉件、紫砂壶、折扇与砚台" />
+          <div class="x-wrap x-hero__copy">
+            <p class="x-hero__no">壹</p>
+            <h1>文玩图鉴</h1>
+            <p class="x-en">Wenwan Atlas</p>
+            <p class="x-hero__tag">识其材，知其养，避其坑。</p>
+            <p class="x-hero__sub">一本给所有人的文玩入门与查阅手册——不卖货，只讲清楚。</p>
+            <div class="x-hero__btns">
+              <a class="x-btn x-btn--red" href="#guide">我是新手，帮我挑 <span class="x-arrow" aria-hidden="true">→</span></a>
+              <a class="x-btn x-btn--ghost" href="#atlas">直接查图鉴</a>
+            </div>
+          </div>
+          <span class="x-cap">示意图 · AI 生成</span>
+        </section>
+
+        <!-- 贰 know -->
+        <section class="x-sec" id="know">
+          <div class="x-wrap">
+            <div class="x-head x-reveal">
+              <p class="x-head__no"><b>贰</b><span class="x-en">Three Minutes</span></p>
+              <h2>三分钟认识文玩</h2>
+            </div>
+            <div class="x-cols">
+              <article class="x-col x-reveal">
+                <p class="x-col__n">一</p>
+                <h3>文玩</h3>
+                <p>指可以上手把玩、佩戴、陈设，带有传统文化意味的小件器物。源于文人书房的「文房清玩」，明清时盛行，今天已普及到寻常百姓家。</p>
+              </article>
+              <article class="x-col x-reveal">
+                <p class="x-col__n">二</p>
+                <h3>与古玩的区别</h3>
+                <p>文玩重材质、工艺与盘玩的乐趣，多为当代物件；古玩重年代、真伪与传承。</p>
+              </article>
+              <article class="x-col x-reveal">
+                <p class="x-col__n">三</p>
+                <h3>「盘玩」</h3>
+                <p>长期用手摩挲、佩戴，物件表面形成一层温润光泽，叫「包浆」。这是文玩独有的乐趣——东西会随你一起变化。</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 叁 guide -->
+        <section class="x-sec x-sec--tint" id="guide">
+          <div class="x-wrap">
+            <div class="x-head x-reveal">
+              <p class="x-head__no"><b>叁</b><span class="x-en">Beginner's Guide</span></p>
+              <h2>新手向导</h2>
+              <p class="x-lead">回答三个问题，可只选一两项。点选后下方即给出推荐，轻点可查看详情。</p>
+            </div>
+            <div class="x-wiz" id="wiz"></div>
+            <div class="x-wiz__out" id="wiz-out" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- 肆 categories + atlas -->
+        <section class="x-sec" id="cats">
+          <div class="x-wrap">
+            <div class="x-head x-reveal">
+              <p class="x-head__no"><b>肆</b><span class="x-en">Four Categories</span></p>
+              <h2>四大门类</h2>
+              <p class="x-lead">二十四个核心品类，按材质分作四门。</p>
+            </div>
+            <div class="x-cats" id="cat-list"></div>
+            <div hidden id="cat-imgs">
+              <img data-k="wood" src="cat-wood-seed.jpg" alt="檀木与星月菩提手串、文玩核桃与橄榄核" loading="lazy" />
+              <img data-k="jade" src="cat-jade-gem.jpg" alt="翡翠手镯、和田玉籽料、南红、琥珀与绿松石" loading="lazy" />
+              <img data-k="bone" src="cat-bone-horn.jpg" alt="鹿角片、砗磲珠、牦牛骨珠与角梳" loading="lazy" />
+              <img data-k="misc" src="cat-misc.jpg" alt="砚台、毛笔、紫砂壶、建盏、葫芦与印石" loading="lazy" />
+            </div>
+
+            <div class="x-atlas" id="atlas">
+              <div class="x-atlas__h">
+                <h3>图鉴</h3>
+                <p class="x-count" id="count" aria-live="polite"></p>
+              </div>
+              <div class="x-tools">
+                <div class="x-search">
+                  <input id="q" type="search" aria-label="搜索图鉴" placeholder="搜索名称、别名或描述，如「紫檀」「包浆」" autocomplete="off" />
+                  <button type="button" id="q-clear" aria-label="清除搜索" hidden>×</button>
+                </div>
+                <div class="x-filters" id="filters" role="group" aria-label="筛选"></div>
+              </div>
+              <div class="x-grid" id="grid"></div>
+              <p class="x-fine" style="margin-top:28px">说明：价位只给「入门门槛」档位（低/中/高），不给具体价格——行情波动大、真假混杂，写死数字反而误导。识别要点为通用经验，贵重物品以权威机构（如 NGTC 国家珠宝玉石检测中心）证书为准。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 伍 ten -->
+        <section class="x-sec x-sec--tint" id="ten">
+          <div class="x-wrap">
+            <div class="x-head x-reveal">
+              <p class="x-head__no"><b>伍</b><span class="x-en">The Ten Pastimes</span></p>
+              <h2>中华十玩</h2>
+            </div>
+            <div class="x-ten">
+              <div class="x-ten__row x-reveal">
+                <div class="x-ten__h"><h3>上五玩</h3><p>修毅力、耐心、悟性。</p></div>
+                <ul class="x-ten__items">
+                  <li><span>一</span><b>核桃</b></li><li><span>二</span><b>葫芦</b></li><li><span>三</span><b>佛珠</b></li><li><span>四</span><b>菩提</b></li><li><span>五</span><b>翡翠玉石</b></li>
+                </ul>
+              </div>
+              <div class="x-ten__row x-reveal">
+                <div class="x-ten__h"><h3>下五玩</h3><p>体现和气、雅致、风度、乐天。</p></div>
+                <ul class="x-ten__items">
+                  <li><span>六</span><b>紫砂壶</b></li><li><span>七</span><b>折扇</b></li><li><span>八</span><b>烟斗</b></li><li><span>九</span><b>笼鸟</b></li><li><span>十</span><b>鸣虫</b></li>
+                </ul>
+              </div>
+              <p class="x-fine">注：「十玩」是民间流传说法，并非史书定制。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 陆 terms -->
+        <section class="x-sec" id="terms">
+          <div class="x-wrap">
+            <div class="x-head x-reveal">
+              <p class="x-head__no"><b>陆</b><span class="x-en">Glossary</span></p>
+              <h2>术语速查</h2>
+            </div>
+            <dl class="x-terms" id="term-list"></dl>
+          </div>
+        </section>
+
+        <!-- 柒 pitfalls -->
+        <section class="x-sec x-sec--tint" id="pits">
+          <div class="x-wrap">
+            <div class="x-head x-reveal">
+              <p class="x-head__no"><b>柒</b><span class="x-en">Five Pitfalls</span></p>
+              <h2>新手避坑五条</h2>
+            </div>
+            <ol class="x-pits">
+              <li class="x-reveal"><b>1</b><p>直播间「捡漏」「源头工厂」「一口价秒杀」九成是话术，越便宜越要警惕。</p></li>
+              <li class="x-reveal"><b>2</b><p>贵重玉石要求国检证书（NGTC 等），并在机构官网核验编号。</p></li>
+              <li class="x-reveal"><b>3</b><p>不信「功效」：开光、能量、治病都没有科学依据。</p></li>
+              <li class="x-reveal"><b>4</b><p>先买便宜的入门款练眼，不要一上来就买高价。</p></li>
+              <li class="x-reveal"><b>5</b><p>牙角类受保护物种一律不碰。</p></li>
+            </ol>
+          </div>
+        </section>
+      </main>
+
+      <footer class="x-foot">
+        <div class="x-wrap x-foot__in">
+          <div class="x-foot__brand"><span class="x-seal" aria-hidden="true"><span>图</span><span>鉴</span></span><b>文玩图鉴</b><span class="x-en">Wenwan Atlas</span></div>
+          <div>
+            <h2>关于本站</h2>
+            <ul>
+              <li>版本 v1 · 2026-12-30</li>
+              <li>图片为 AI 生成的示意图，不代表具体品种的真实外观；后续版本会替换为真实标本照片。</li>
+              <li>内容整理自公开资料，欢迎纠错。</li>
+            </ul>
+          </div>
+          <nav class="x-foot__links" aria-label="回到章节">
+            <a href="#top">回到顶部</a><a href="#know">认识</a><a href="#guide">向导</a><a href="#atlas">图鉴</a><a href="#ten">十玩</a><a href="#terms">术语</a><a href="#pits">避坑</a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+
+    <div class="x-sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="d-name" aria-hidden="true">
+      <div class="x-sheet__veil" data-close></div>
+      <div class="x-sheet__box" tabindex="-1">
+        <div class="x-sheet__bar">
+          <span class="x-en" id="d-pos"></span>
+          <button class="x-icon" type="button" data-close aria-label="关闭">×</button>
+        </div>
+        <div class="x-sheet__in" id="d-body"></div>
+        <div class="x-sheet__nav">
+          <button type="button" id="d-prev"><small>← 上一件</small><b></b></button>
+          <button type="button" id="d-next"><small>下一件 →</small><b></b></button>
+        </div>
+      </div>
+    </div>
+
+    <script src="hark.js"></script>
+    <script>
+      var CATS = [
+        { k: "wood", name: "树籽木质类", short: "树籽木质", en: "01 · Wood & Seed", img: "cat-wood-seed.jpg", alt: "檀木与星月菩提手串、文玩核桃与橄榄核" },
+        { k: "jade", name: "玉翠宝石类", short: "玉翠宝石", en: "02 · Jade & Gem", img: "cat-jade-gem.jpg", alt: "翡翠手镯、和田玉籽料、南红、琥珀与绿松石" },
+        { k: "bone", name: "牙骨角类", short: "牙骨角", en: "03 · Bone & Horn", img: "cat-bone-horn.jpg", alt: "鹿角片、砗磲珠、牦牛骨珠与角梳" },
+        { k: "misc", name: "杂项类", short: "杂项", en: "04 · Scholar's Objects", img: "cat-misc.jpg", alt: "砚台、毛笔、紫砂壶、建盏、葫芦与印石" }
+      ];
+      var BONE_WARN = ["象牙、犀牛角、玳瑁、盔犀鸟头骨（鹤顶红）、部分珊瑚", "等受国家和 CITES 公约保护，禁止买卖。本站只做知识介绍，遇到此类商品请远离。猛犸象牙因属古生物化石可合法流通，但常被用来「洗白」现代象牙，需谨慎。"];
+      var E = [
+        { n: 1, c: "wood", ch: "星", name: "星月菩提", meta: [["别名", "星月"], ["植物", "棕榈科黄藤属植物的种子"]], what: "表面白色、布满小黑点（星）和一个凹陷（月），最普及的入门手串。", look: "密度高、月孔正、星点均匀；海南籽质量口碑较好；顺白、无漂白。", care: "先用干净手套或棉布盘，避免汗手和水；颜色会从白慢慢变黄、变红。", trap: "漂白、上蜡上油冒充「老籽」；人为快速做色。", s: 5, g: "低" },
+        { n: 2, c: "wood", ch: "刚", name: "金刚菩提", meta: [["别名", "金刚"], ["植物", "杜英属植物果核（印度尼西亚、尼泊尔为主要产地）"]], what: "纹路深而立体，常以「瓣」数区分（五瓣最常见）。", look: "尼泊尔大金刚、印尼小金刚；纹路清晰、肉厚、颗颗一致。", care: "先用猪鬃刷刷纹路，避免直接上油；新籽易干裂需防风防晒。", trap: "染色、上油；「双龙」「一线天」等异形价高需看清是否拼接。", s: 4, g: "低-中" },
+        { n: 3, c: "wood", ch: "凤", name: "凤眼菩提", meta: [["产地", "尼泊尔产为正统（植物学来源说法不一）"]], what: "每颗珠子上有一个「眼」状纹。", look: "眼纹清晰、肉厚、颜色均匀。", care: "手盘即可，颜色由浅黄转红润。", trap: "漂白、染色。", s: 5, g: "低" },
+        { n: 4, c: "wood", ch: "核", name: "文玩核桃", meta: [["别名", "手核桃、掌珠"]], what: "经挑选配对、在掌中转动的核桃。四大名核：狮子头、官帽、公子帽、鸡心。", look: "「配对」最重要——两颗大小、纹路、重量、形状越接近越好；尖、底、边是否完整；纹路深浅。", care: "新核桃先刷后盘，避免一上来就上油；防裂防潮。", trap: "拼接、填补、二次做尖；机器批量「配对」冒充精配。", s: 4, g: "低-高（精品价格跨度极大）", gk: "低-高" },
+        { n: 5, c: "wood", ch: "榄", name: "橄榄核雕", meta: [], what: "用乌榄核雕刻的微雕，苏州舟山核雕是国家级非遗。", look: "手工与机雕区分——手工刀痕有力、细节自然，机雕线条重复且浅。", care: "手盘，避免水泡，颜色会转红亮。", trap: "机雕冒充手工；染色。", s: 4, g: "低（机雕）-高（名家）", gk: "低-高" },
+        { n: 6, c: "wood", ch: "葫", name: "手捻葫芦", meta: [], what: "小于约 8 厘米的小葫芦，越小越难得，上五玩之一，谐音「福禄」。", look: "形正、皮质好、无霉斑；自然长成、未经打磨修形的更好。", care: "手盘，从浅黄盘到橙红。", trap: "打磨修形、染色做旧。", s: 5, g: "低" },
+        { n: 7, c: "wood", ch: "檀", name: "小叶紫檀", meta: [["学名", "檀香紫檀，产于印度南部"]], what: "最经典的木质手串之一，密度高，久置氧化后呈深紫黑。", look: "牛毛纹、金星（并非越多越好，看个人喜好）、油性与密度（入水即沉）。", care: "初期避免汗水，可先戴手套盘；表面会生成柔和光泽。", trap: "用血檀（非洲紫檀）冒充、染色；「水浸出红色」不能作为真伪依据。", s: 3, g: "中" },
+        { n: 8, c: "wood", ch: "梨", name: "海南黄花梨", meta: [["学名", "降香黄檀"]], what: "明式家具名材，纹理行云流水，「鬼脸」纹为特色。", look: "产地与新老料；纹理、油性、香气（微辛）。", care: "手盘即可，越盘越透亮。", trap: "越南黄花梨冒充海南料（两者同为降香黄檀属，但价格差很多）、「大果紫檀」冒充。", s: 2, g: "高" },
+        { n: 9, c: "wood", ch: "沉", name: "沉香", meta: [], what: "瑞香科沉香属树木受伤后分泌的树脂与木质的结合体，不是一种木头。按产区分惠安系、星洲系等；奇楠为顶级。", look: "含油量（沉水/半沉/浮水）、香气层次（常温微香、上手后更明显）、结香类型。", care: "避免香水、化妆品和长时间暴晒；不要接触水。", trap: "注油、泡香精、人工种植快速结香冒充野生。", s: 2, g: "中-高" },
+        { n: 10, c: "wood", ch: "柏", name: "崖柏", meta: [], what: "柏科崖柏属，太行山「崖柏」多为侧柏的老根料，香气浓郁。", look: "香气醇正、油性足、瘤疤纹路。", care: "手盘，香气会慢慢变柔和。", trap: "泡油、喷香精；野生崖柏为国家保护植物，市面流通多为侧柏，注意说明与来源。", s: 3, g: "低-中" },
+        { n: 11, c: "jade", ch: "翠", name: "翡翠", meta: [["矿物", "以硬玉为主的辉石类集合体，主产缅甸"]], what: "「玉中之王」，看种、水、色、工。", look: "种（结构细腻度，玻璃种>冰种>糯种>豆种）、水（透明度）、色（绿、紫罗兰、黄翡等）、裂与棉。", care: "避免磕碰和高温，常戴即可。", trap: "B 货（酸洗充胶）、C 货（染色）、B+C；务必看国检证书。", s: 3, g: "低-极高" },
+        { n: 12, c: "jade", ch: "玉", name: "和田玉", meta: [["矿物", "透闪石玉（软玉）"]], what: "中国玉文化核心。「和田玉」在国家标准中是矿物名称，不限新疆产地，俄料、青海料、韩料都可叫和田玉。", look: "籽料>山流水>山料；油润度、细腻度、白度。", care: "常上手，避免化学品。", trap: "「和田玉」不等于新疆和田产；籽料滚料（机器滚出的假皮）、染皮。", s: 3, g: "中-极高" },
+        { n: 13, c: "jade", ch: "红", name: "南红玛瑙", meta: [["产地", "云南保山、四川凉山、甘肃迭部等"]], what: "红色系玛瑙，颜色有柿子红、锦红、玫瑰红等。", look: "颜色均匀、无裂、肉质细腻胶感好。", care: "几乎不用养，避免磕碰。", trap: "染色玛瑙、烧红冒充；「满色无裂」高价货需证书。", s: 4, g: "低-中" },
+        { n: 14, c: "jade", ch: "松", name: "绿松石", meta: [["产地", "湖北十堰（竹山、郧阳）为优质产区"]], what: "古老的玉石，铁线（黑色纹）是特征之一。", look: "瓷度（硬度/致密度）高、颜色正蓝或蓝绿、铁线自然。", care: "怕油、怕汗、怕化学品，初戴可戴手套。", trap: "注胶、染色、压制松石（粉末压制）、塑料仿；瓷度低的「面松」多经过优化。", s: 3, g: "低-中" },
+        { n: 15, c: "jade", ch: "珀", name: "琥珀 / 蜜蜡", meta: [], what: "古代树脂石化而成的有机宝石，不透明的叫蜜蜡、透明的叫琥珀，主产波罗的海、缅甸（缅甸琥珀称缅珀）。", look: "天然原矿与压制、优化（加温、烤色）区分；比重轻，饱和盐水中可浮。", care: "硬度低，怕高温、酒精、香水，避免磕碰。", trap: "压制琥珀、树脂仿品、柯巴脂冒充；证书注明「优化/处理」要留意。", s: 3, g: "中" },
+        { n: 16, c: "jade", ch: "晶", name: "水晶", meta: [], what: "二氧化硅晶体，白水晶、紫水晶、黄水晶、发晶、粉晶等。", look: "净度、颜色、内含物（发晶看发丝）。", care: "几乎不用养。", trap: "玻璃、熔炼水晶冒充；黄水晶多为紫晶加热；「能量」「功效」说法无科学依据。", s: 5, g: "低" },
+        { n: 17, c: "bone", ch: "磲", name: "砗磲", meta: [], what: "大型海洋双壳贝类的壳，佛教七宝之一。", note: "活体及部分种类受保护，市场上「化石砗磲」与人工养殖有区别，购买需确认合法来源。", look: "白度、细腻度、纹路。", s: 3, g: "低-中" },
+        { n: 18, c: "bone", ch: "骨", name: "牦牛骨 / 驼骨", meta: [], what: "常见的骨雕材料，价格亲民。", look: "骨质细腻、雕工；表面的天然血丝与毛孔是骨制品特征。", care: "手盘会泛黄。", trap: "树脂、塑料仿。", s: 4, g: "低" },
+        { n: 19, c: "bone", ch: "角", name: "鹿角 / 牛角", meta: [], what: "常做把件、梳子、挂件。", look: "质地与纹理。", s: 4, g: "低" },
+        { n: 20, c: "misc", ch: "壶", name: "紫砂壶", meta: [["产地", "江苏宜兴"]], what: "用紫砂泥（紫泥、朱泥、段泥等）制成的茶壶，下五玩之一。", look: "泥料、做工（全手工/半手工/灌浆）、器型（石瓢、西施、仿古等）；出水顺畅、壶盖严丝合缝。", care: "一壶尽量只泡一种茶；用后清空晾干，勿用洗涤剂。", trap: "化工壶（添加色料）、灌浆壶冒充手工、假冒名家款与证书。", s: 3, g: "中-极高" },
+        { n: 21, c: "misc", ch: "盏", name: "建盏", meta: [["产地", "福建建阳"]], what: "宋代名器，黑釉茶盏，釉面有兔毫、油滴、曜变等窑变。", look: "釉面纹理、器型、铁胎厚重、底足露胎。", care: "使用后清洗晾干即可，长期使用釉面会更温润。", trap: "化工釉、电窑批量品冒充柴烧/名家。", s: 4, g: "低-中" },
+        { n: 22, c: "misc", ch: "扇", name: "折扇", meta: [], what: "扇骨与扇面结合的雅玩，扇骨常用竹、紫檀、象牙（禁）等，下五玩之一。", look: "扇骨材质与雕刻（留青等）、扇面书画、开合手感。", s: 4, g: "低-高" },
+        { n: 23, c: "misc", ch: "砚", name: "文房四宝与印石", meta: [], what: "笔、墨、纸、砚；四大名砚为端砚、歙砚、洮砚、澄泥砚；印石有寿山（田黄）、青田、昌化（鸡血石）、巴林。", look: "砚看石质与发墨；印石看温润度与色。", trap: "田黄、鸡血石仿品极多，高价务必鉴定。", s: 3, g: "低-极高" },
+        { n: 24, c: "misc", ch: "石", name: "赏石", meta: [], what: "自然形成、供观赏的石头。四大名石：灵璧石、太湖石、英石、昆石；审美标准「瘦、皱、漏、透」。", look: "形态、质地、声音（灵璧石敲击有金属声）。", trap: "人工雕琢、酸洗冒充天然。", s: 3, g: "低-高" }
+      ];
+      var BANDS = { "低": ["低"], "低-中": ["低"], "中": ["中"], "中-高": ["中"], "高": ["高"], "低-高": ["低", "中", "高"], "低-极高": ["低", "中", "高"], "中-极高": ["中", "高"] };
+      var QS = [
+        { k: "play", t: "你想怎么玩？", o: [
+          { l: "握在手里转", why: "握在手里转 → 文玩核桃、手捻葫芦、把件", ids: [4, 6, 19] },
+          { l: "戴在手腕上", why: "戴在手腕上 → 菩提、小叶紫檀、沉香、南红、蜜蜡手串", ids: [1, 2, 3, 7, 9, 13, 15] },
+          { l: "摆在桌上看", why: "摆在桌上看 → 紫砂壶、建盏、赏石、文房器", ids: [20, 21, 24, 23] } ] },
+        { k: "budget", t: "预算多少？", o: [
+          { l: "几十到几百", why: "几十到几百元起步：星月菩提、金刚菩提、凤眼菩提、文玩核桃（普品）、橄榄核（机雕）、手捻葫芦", ids: [1, 2, 3, 4, 5, 6] },
+          { l: "几百到几千", why: "几百到几千元：小叶紫檀、南红、绿松石（原矿中低档）、蜜蜡、紫砂（工艺师作品）", ids: [7, 13, 14, 15, 20] },
+          { l: "上不封顶", why: "上不封顶：沉香、海南黄花梨、和田玉籽料、高档翡翠、名家紫砂", ids: [9, 8, 12, 11, 20] } ] },
+        { k: "care", t: "愿意花多少心思保养？", o: [
+          { l: "省心", why: "省心：玉石类（翡翠、和田玉、玛瑙）基本只需常戴、避免磕碰", ids: [11, 12, 13] },
+          { l: "愿意花耐心", why: "需要耐心：菩提、核桃、木质类，前期要防裂、防汗渍，盘出效果最明显", ids: [1, 2, 3, 4, 7, 8, 9, 10] } ] }
+      ];
+      var TERMS = [
+        ["包浆", "长期盘玩、氧化形成的表面光泽。"],
+        ["盘玩", "用手摩挲、佩戴，让物件出包浆。"],
+        ["配对", "文玩核桃两颗在大小、纹路、重量上一致。"],
+        ["籽料 / 山料", "和田玉中，经河水冲刷的卵石叫籽料，原生矿叫山料，介于两者之间叫山流水。"],
+        ["种水", "翡翠的结构细腻度与透明度。"],
+        ["A 货 / B 货 / C 货", "翡翠天然 / 酸洗充胶 / 染色。"],
+        ["瓷度", "绿松石的致密度与硬度。"],
+        ["老料 / 新料", "木质类中，砍伐年份久、氧化充分的料称老料。"],
+        ["开窗", "原石切开或磨出一小块看内部。"],
+        ["掌眼", "请懂行的人帮忙看真假。"],
+        ["打眼 / 吃药", "买到假货或买贵了。"],
+        ["捡漏", "以低价买到好东西（实际极少发生）。"]
+      ];
+
+      (function () {
+        var doc = document;
+        function el(tag, cls, text) { var e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+        function catOf(k) { for (var i = 0; i < CATS.length; i++) if (CATS[i].k === k) return CATS[i]; }
+        function byN(n) { for (var i = 0; i < E.length; i++) if (E[i].n === n) return E[i]; }
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+        function stars(s, cls) {
+          var w = el("span", cls || "x-stars"); w.setAttribute("aria-label", "新手指数 " + s + " 星");
+          w.appendChild(doc.createTextNode("★★★★★".slice(0, s)));
+          if (s < 5) w.appendChild(el("i", null, "☆☆☆☆☆".slice(0, 5 - s)));
+          return w;
+        }
+        function warnBox() {
+          var w = el("aside", "x-warn"); w.setAttribute("aria-label", "合规红线");
+          var h = el("p", "x-warn__h"); h.appendChild(el("i", null, "禁")); h.appendChild(doc.createTextNode("合规红线")); w.appendChild(h);
+          var p = el("p"); p.appendChild(el("strong", null, BONE_WARN[0])); p.appendChild(doc.createTextNode(BONE_WARN[1])); w.appendChild(p);
+          return w;
+        }
+
+        /* categories */
+        var catList = doc.getElementById("cat-list");
+        CATS.forEach(function (c) {
+          var items = E.filter(function (e) { return e.c === c.k; });
+          var a = el("article", "x-cat x-reveal"); a.id = "cat-" + c.k;
+          var f = el("figure", "x-cat__img"); var im = doc.querySelector('#cat-imgs img[data-k="' + c.k + '"]');
+          f.appendChild(im); f.appendChild(el("span", "x-cap", "示意图 · AI 生成")); a.appendChild(f);
+          var b = el("div", "x-cat__body");
+          b.appendChild(el("p", "x-en", c.en));
+          var h = el("h3", null, c.name); var cnt = el("span", "x-cat__count"); cnt.appendChild(el("b", null, String(items.length))); cnt.appendChild(doc.createTextNode("件")); h.appendChild(cnt); b.appendChild(h);
+          b.appendChild(el("p", "x-cat__list", "收录：" + items.map(function (e) { return e.name; }).join("、")));
+          var btn = el("button", "x-btn x-btn--ink"); btn.type = "button";
+          btn.appendChild(doc.createTextNode("查看" + c.short)); btn.appendChild(el("span", "x-arrow", "→"));
+          btn.addEventListener("click", function () { state.cat = c.k; state.q = ""; qIn.value = ""; render(); toAtlas(); });
+          b.appendChild(btn);
+          a.appendChild(b); catList.appendChild(a);
+          if (c.k === "bone") { var w = warnBox(); w.classList.add("x-reveal"); catList.appendChild(w); }
+        });
+
+        /* filters + grid */
+        var state = { q: "", cat: "all", star: false, gate: null };
+        var filters = doc.getElementById("filters"), grid = doc.getElementById("grid"), count = doc.getElementById("count");
+        var qIn = doc.getElementById("q"), qClear = doc.getElementById("q-clear");
+        var chipDefs = [{ g: "cat", v: "all", l: "全部" }].concat(CATS.map(function (c) { return { g: "cat", v: c.k, l: c.short }; }));
+        chipDefs.push({ sep: 1 }, { g: "star", v: true, l: "新手指数 ★4 及以上" }, { sep: 1 }, { g: "gate", v: "低", l: "门槛 · 低" }, { g: "gate", v: "中", l: "门槛 · 中" }, { g: "gate", v: "高", l: "门槛 · 高" });
+        var chipEls = [];
+        chipDefs.forEach(function (d) {
+          if (d.sep) { filters.appendChild(el("span", "x-sep")); return; }
+          var b = el("button", "x-chip x-chip--sm", d.l); b.type = "button"; b._d = d;
+          b.addEventListener("click", function () {
+            if (d.g === "cat") state.cat = d.v;
+            else if (d.g === "star") state.star = !state.star;
+            else state.gate = state.gate === d.v ? null : d.v;
+            render();
+          });
+          chipEls.push(b); filters.appendChild(b);
+        });
+        function hay(e) { return [e.name, e.meta.map(function (m) { return m[1]; }).join(" "), e.what, e.look || "", e.care || "", e.trap || "", e.note || ""].join(" ").toLowerCase(); }
+        function match(e) {
+          if (state.cat !== "all" && e.c !== state.cat) return false;
+          if (state.star && e.s < 4) return false;
+          if (state.gate && (BANDS[e.gk || e.g] || []).indexOf(state.gate) < 0) return false;
+          if (state.q) {
+            var h = hay(e), terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+            for (var i = 0; i < terms.length; i++) if (h.indexOf(terms[i]) < 0) return false;
+          }
+          return true;
+        }
+        var shown = [];
+        function card(e) {
+          var b = el("button", "x-card"); b.type = "button";
+          b.setAttribute("aria-label", pad(e.n) + " " + e.name + "，查看详情");
+          var em = el("span", "x-card__em", e.ch); em.setAttribute("aria-hidden", "true"); b.appendChild(em);
+          var body = el("span", "x-card__body");
+          var top = el("span", "x-card__top"); top.appendChild(el("span", "x-card__no", "No." + pad(e.n))); top.appendChild(el("span", "x-card__cat", catOf(e.c).short)); body.appendChild(top);
+          body.appendChild(el("h4", null, e.name));
+          body.appendChild(el("span", "x-card__what", e.what));
+          var ft = el("span", "x-card__foot"); ft.appendChild(stars(e.s)); ft.appendChild(el("span", "x-tag", "门槛 " + (e.gk || e.g)));
+          if (e.s === 5) ft.appendChild(el("span", "x-tag x-tag--jade", "新手友好"));
+          if (e.c === "bone") ft.appendChild(el("span", "x-tag x-tag--red", "合规须知"));
+          body.appendChild(ft); b.appendChild(body);
+          b.addEventListener("click", function () { openSheet(e.n, shown.slice()); });
+          return b;
+        }
+        function render() {
+          chipEls.forEach(function (b) {
+            var d = b._d, on = d.g === "cat" ? state.cat === d.v : d.g === "star" ? state.star : state.gate === d.v;
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          qClear.hidden = !state.q;
+          shown = E.filter(match).map(function (e) { return e.n; });
+          grid.innerHTML = "";
+          count.innerHTML = "";
+          count.appendChild(doc.createTextNode("共")); count.appendChild(el("b", null, String(shown.length))); count.appendChild(doc.createTextNode("件 / 24"));
+          if (!shown.length) {
+            var em = el("div", "x-empty"); em.appendChild(el("b", null, "未找到相符的条目")); em.appendChild(el("p", null, "换个关键词，或放宽筛选条件。"));
+            var r = el("button", "x-btn x-btn--ink", "清除全部筛选"); r.type = "button";
+            r.addEventListener("click", function () { state = { q: "", cat: "all", star: false, gate: null }; qIn.value = ""; render(); });
+            em.appendChild(r); grid.appendChild(em); return;
+          }
+          shown.forEach(function (n) { grid.appendChild(card(byN(n))); });
+        }
+        qIn.addEventListener("input", function () { state.q = qIn.value.trim(); render(); });
+        qClear.addEventListener("click", function () { qIn.value = ""; state.q = ""; render(); qIn.focus(); });
+        function toAtlas() { doc.getElementById("atlas").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+
+        /* wizard */
+        var wiz = doc.getElementById("wiz"), out = doc.getElementById("wiz-out"), pick = {};
+        var nums = ["一", "二", "三"];
+        QS.forEach(function (q, qi) {
+          var box = el("div", "x-q x-reveal");
+          var t = el("div", "x-q__t"); t.appendChild(el("b", null, nums[qi])); t.appendChild(el("h3", null, q.t)); box.appendChild(t);
+          var chips = el("div", "x-chips"); chips.setAttribute("role", "group"); chips.setAttribute("aria-label", q.t);
+          q.o.forEach(function (o, oi) {
+            var b = el("button", "x-chip", o.l); b.type = "button"; b.setAttribute("aria-pressed", "false");
+            b.addEventListener("click", function () {
+              pick[q.k] = pick[q.k] === oi ? undefined : oi;
+              [].forEach.call(chips.children, function (c, ci) { c.setAttribute("aria-pressed", pick[q.k] === ci ? "true" : "false"); });
+              renderWiz();
+            });
+            chips.appendChild(b);
+          });
+          box.appendChild(chips); wiz.appendChild(box);
+        });
+        function renderWiz() {
+          out.innerHTML = "";
+          var chosen = QS.filter(function (q) { return pick[q.k] !== undefined; }).map(function (q) { return q.o[pick[q.k]]; });
+          if (!chosen.length) {
+            out.appendChild(el("p", "x-fine", "尚未选择。点选上方任意一项，这里会列出对应的推荐品类。"));
+            return;
+          }
+          var sets = chosen.map(function (o) { return o.ids; });
+          var inter = sets[0].filter(function (n) { return sets.every(function (s) { return s.indexOf(n) >= 0; }); });
+          var list = inter, fallback = false;
+          if (!list.length) {
+            fallback = true; list = [];
+            sets.forEach(function (s) { s.forEach(function (n) { if (list.indexOf(n) < 0) list.push(n); }); });
+          }
+          list = list.slice().sort(function (a, b) { return a - b; });
+          var h = el("h3", null, fallback ? "没有同时满足的品类，以下是各项推荐的合集" : "为你推荐 " + list.length + " 件");
+          var r = el("button", "x-reset", "重新选择"); r.type = "button";
+          r.addEventListener("click", function () { pick = {}; [].forEach.call(wiz.querySelectorAll(".x-chip"), function (c) { c.setAttribute("aria-pressed", "false"); }); renderWiz(); });
+          h.appendChild(r); out.appendChild(h);
+          var why = el("ul", "x-wiz__why"); chosen.forEach(function (o) { why.appendChild(el("li", null, o.why)); }); out.appendChild(why);
+          var minis = el("div", "x-minis");
+          list.forEach(function (n) {
+            var e = byN(n), b = el("button", "x-mini"); b.type = "button";
+            var ch = el("span", "x-mini__ch", e.ch); ch.setAttribute("aria-hidden", "true"); b.appendChild(ch);
+            var t = el("span", "x-mini__t"); t.appendChild(el("b", null, e.name)); t.appendChild(stars(e.s)); b.appendChild(t);
+            b.addEventListener("click", function () { openSheet(n, list.slice()); });
+            minis.appendChild(b);
+          });
+          out.appendChild(minis);
+        }
+
+        /* terms */
+        var tl = doc.getElementById("term-list");
+        TERMS.forEach(function (t) { var d = el("div", "x-term x-reveal"); d.appendChild(el("dt", null, t[0])); d.appendChild(el("dd", null, t[1])); tl.appendChild(d); });
+
+        /* sheet */
+        var sheet = doc.getElementById("sheet"), box = sheet.querySelector(".x-sheet__box"), dBody = doc.getElementById("d-body"), dPos = doc.getElementById("d-pos");
+        var dPrev = doc.getElementById("d-prev"), dNext = doc.getElementById("d-next");
+        var seq = [], idx = 0, lastFocus = null;
+        function field(title, text, cls) { var f = el("section", "x-d__f" + (cls ? " " + cls : "")); f.appendChild(el("h3", null, title)); f.appendChild(el("p", null, text)); return f; }
+        function fill() {
+          var e = byN(seq[idx]), c = catOf(e.c);
+          dBody.innerHTML = "";
+          dPos.textContent = c.short + " · " + (idx + 1) + " / " + seq.length;
+          var hd = el("header", "x-d__head"); var em = el("div", "x-d__em", e.ch); em.setAttribute("aria-hidden", "true"); hd.appendChild(em);
+          var ht = el("div"); ht.appendChild(el("p", "x-card__no", "No." + pad(e.n) + " · " + c.name));
+          var h2 = el("h2", null, e.name); h2.id = "d-name"; ht.appendChild(h2);
+          var tg = el("p", "x-card__foot"); if (e.s === 5) tg.appendChild(el("span", "x-tag x-tag--jade", "新手友好")); tg.appendChild(el("span", "x-tag", c.en)); ht.appendChild(tg);
+          hd.appendChild(ht); dBody.appendChild(hd);
+          if (e.meta.length) {
+            var dl = el("dl", "x-d__meta");
+            e.meta.forEach(function (m) { var r = el("div"); r.appendChild(el("dt", null, m[0])); r.appendChild(el("dd", null, m[1])); dl.appendChild(r); });
+            dBody.appendChild(dl);
+          }
+          dBody.appendChild(field("是什么", e.what));
+          if (e.note) dBody.appendChild(field("注意", e.note, "x-d__f--note"));
+          if (e.look) dBody.appendChild(field("看什么（品相）", e.look));
+          if (e.care) dBody.appendChild(field("怎么养", e.care));
+          if (e.trap) dBody.appendChild(field("常见坑", e.trap, "x-d__f--trap"));
+          var sc = el("div", "x-d__score");
+          var a = el("div"); a.appendChild(el("small", null, "新手指数")); a.appendChild(stars(e.s)); sc.appendChild(a);
+          var g = el("div"); g.appendChild(el("small", null, "入门门槛")); g.appendChild(el("b", null, e.g)); sc.appendChild(g);
+          dBody.appendChild(sc);
+          if (e.c === "bone") dBody.appendChild(warnBox());
+          var p = byN(seq[(idx - 1 + seq.length) % seq.length]), n = byN(seq[(idx + 1) % seq.length]);
+          dPrev.querySelector("b").textContent = p.name; dNext.querySelector("b").textContent = n.name;
+          dPrev.disabled = dNext.disabled = seq.length < 2;
+          box.scrollTop = 0;
+        }
+        function openSheet(n, list) {
+          seq = list && list.length ? list : E.map(function (e) { return e.n; });
+          idx = Math.max(0, seq.indexOf(n));
+          if (seq.indexOf(n) < 0) { seq = E.map(function (e) { return e.n; }); idx = n - 1; }
+          lastFocus = doc.activeElement;
+          fill();
+          sheet.classList.add("is-open"); sheet.setAttribute("aria-hidden", "false");
+          doc.documentElement.style.overflow = "hidden";
+          requestAnimationFrame(function () { requestAnimationFrame(function () { sheet.classList.add("is-in"); }); });
+          box.focus({ preventScroll: true });
+        }
+        function closeSheet() {
+          sheet.classList.remove("is-in"); sheet.setAttribute("aria-hidden", "true");
+          doc.documentElement.style.overflow = "";
+          setTimeout(function () { sheet.classList.remove("is-open"); }, 300);
+          if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+        }
+        function step(d) { idx = (idx + d + seq.length) % seq.length; fill(); }
+        [].forEach.call(sheet.querySelectorAll("[data-close]"), function (b) { b.addEventListener("click", closeSheet); });
+        dPrev.addEventListener("click", function () { step(-1); });
+        dNext.addEventListener("click", function () { step(1); });
+        doc.addEventListener("keydown", function (ev) {
+          if (!sheet.classList.contains("is-open")) return;
+          if (ev.key === "Escape") closeSheet();
+          else if (ev.key === "ArrowLeft") step(-1);
+          else if (ev.key === "ArrowRight") step(1);
+          else if (ev.key === "Tab") {
+            var f = [].filter.call(box.querySelectorAll("button:not([disabled])"), function (x) { return x.offsetParent; });
+            if (!f.length) return;
+            if (ev.shiftKey && (doc.activeElement === f[0] || doc.activeElement === box)) { ev.preventDefault(); f[f.length - 1].focus(); }
+            else if (!ev.shiftKey && doc.activeElement === f[f.length - 1]) { ev.preventDefault(); f[0].focus(); }
+          }
+        });
+        var tx = null;
+        box.addEventListener("touchstart", function (ev) { tx = ev.touches[0].clientX; }, { passive: true });
+        box.addEventListener("touchend", function (ev) {
+          if (tx == null) return; var dx = ev.changedTouches[0].clientX - tx; tx = null;
+          if (Math.abs(dx) > 70) step(dx < 0 ? 1 : -1);
+        }, { passive: true });
+
+        render(); renderWiz();
+
+        /* nav highlight + reveal */
+        var navLinks = [].slice.call(doc.querySelectorAll(".x-nav a"));
+        var targets = navLinks.map(function (a) { return doc.querySelector(a.getAttribute("href")); });
+        function onScroll() {
+          var y = 120, cur = -1;
+          targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= y) cur = i; });
+          navLinks.forEach(function (a, i) { a.classList.toggle("is-on", i === cur); });
+        }
+        addEventListener("scroll", onScroll, { passive: true }); onScroll();
+        var rv = [].slice.call(doc.querySelectorAll(".x-reveal"));
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+          rv.forEach(function (r) { io.observe(r); });
+        } else rv.forEach(function (r) { r.classList.add("is-in"); });
+      })();
+    </script>
+  </body>
+</html>
